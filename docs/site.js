@@ -18,7 +18,7 @@ function setNight(night) {
   showExample(steps.find(step => step.open) || steps[0]);
 }
 
-try { setNight(localStorage.getItem('dreamlight-night') === 'yes'); } catch {}
+try { setNight(localStorage.getItem('dreamlight-night') !== 'no'); } catch {}
 theme.hidden = false;
 theme.addEventListener('click', () => {
   setNight(!root.classList.contains('night'));

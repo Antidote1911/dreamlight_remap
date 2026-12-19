@@ -8,11 +8,9 @@ Personnalise les touches du clavier et les boutons de la souris dans **Disney Dr
 |:---:|:---:|
 | [![Le château et cinq exemples de réglages, dont un bouton de souris associé à E](docs/vallee.png)](docs/vallee.png) | [![La baie au clair de lune avec son galion, ses fées et sa boussole](docs/baie.png)](docs/baie.png) |
 
-## Installation
+## Installation depuis le dépôt Packarch
 
-Choisis une seule méthode. L’application utilise les périphériques d’entrée de Linux et `/dev/uinput` pour transmettre les touches et les clics. **Le groupe `input` permet aux programmes lancés sous ton compte de lire les saisies de toute la session.** Réserve cet accès à un compte de confiance.
-
-### Sur Packarch
+L’application utilise les périphériques d’entrée de Linux et `/dev/uinput` pour transmettre les touches et les clics. **Le groupe `input` permet aux programmes lancés sous ton compte de lire les saisies de toute la session.** Réserve cet accès à un compte de confiance.
 
 Si le dépôt Packarch est activé, installe le paquet puis ajoute ton compte au groupe `input`.
 
@@ -22,18 +20,6 @@ sudo usermod -aG input "$USER"
 ```
 
 Redémarre une fois pour prendre en compte le changement de groupe et charger le pilote des périphériques virtuels.
-
-### Depuis les sources
-
-Lance le script avec ton compte habituel. Il utilise `sudo` pour installer les dépendances, copier les fichiers système et configurer les droits d’accès.
-
-```sh
-git clone https://github.com/Antidote1911/dreamlight_remap.git
-cd dreamlight_remap
-./install.sh
-```
-
-Si le script vient de t’ajouter au groupe `input`, déconnecte-toi puis reconnecte-toi avant de continuer.
 
 ## Configurer le jeu
 
@@ -58,7 +44,7 @@ Les touches sont enregistrées dans `~/.config/dreamlight-remap/config.json` et 
 
 - La fenêtre de réglage utilise X11 ou XWayland. Pour identifier la fenêtre active, le lanceur utilise le protocole Wayland de gestion des fenêtres quand il est disponible, puis le focus clavier X11 à défaut. Si le jeu n’est pas reconnu, les touches restent inchangées.
 - Si le jeu démarre sans remappage, vérifie l’option de lancement Steam et la présence du groupe `input` dans le résultat de `id -nG`. Le journal `~/.local/state/dreamlight-remap.log` indique comment la fenêtre et les périphériques ont été détectés.
-- Pour arrêter le remappage, retire l’option de lancement Steam. Désinstalle le paquet avec `sudo pacman -R dreamlight-remap` sur Packarch ou lance `./uninstall.sh` pour une installation depuis les sources. Si aucun autre logiciel n’a besoin du groupe `input`, tu peux le quitter avec `sudo gpasswd -d "$USER" input`.
+- Pour arrêter le remappage, retire l’option de lancement Steam. Désinstalle le paquet avec `sudo pacman -R dreamlight-remap`. Si aucun autre logiciel n’a besoin du groupe `input`, tu peux le quitter avec `sudo gpasswd -d "$USER" input`.
 
 ## Licence
 

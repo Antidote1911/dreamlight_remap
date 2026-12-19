@@ -8,11 +8,9 @@ Remap keyboard keys and mouse buttons for **Disney Dreamlight Valley** on Steam.
 |:---:|:---:|
 | [![Daytime theme showing five example mappings, including a mouse button mapped to E](docs/vallee.png)](docs/vallee.png) | [![Moonlit pirate theme with a ship, fairies and a compass](docs/baie.png)](docs/baie.png) |
 
-## Install
+## Install from Packarch
 
-Choose one installation method. The app needs access to Linux input devices and `/dev/uinput` to forward keys and clicks. **Membership in the `input` group lets programs running as your user read input across the session.** Only grant this access to a trusted account.
-
-### Packarch
+The app needs access to Linux input devices and `/dev/uinput` to forward keys and clicks. **Membership in the `input` group lets programs running as your user read input across the session.** Only grant this access to a trusted account.
 
 With the Packarch repository enabled, install the package and add your account to the input group.
 
@@ -22,18 +20,6 @@ sudo usermod -aG input "$USER"
 ```
 
 Reboot once to apply the group membership and load the virtual input driver.
-
-### From source
-
-Run the installer as your regular user. It uses `sudo` for dependencies, system files and input permissions.
-
-```sh
-git clone https://github.com/Antidote1911/dreamlight_remap.git
-cd dreamlight_remap
-./install.sh
-```
-
-If the installer added you to the input group, sign out and back in before continuing.
 
 ## Set up the game
 
@@ -60,7 +46,7 @@ The app saves the mappings in `~/.config/dreamlight-remap/config.json` and the t
 
 - The settings window uses X11 or XWayland. The launcher checks focus through the Wayland foreign toplevel protocol when available, with X11 keyboard focus as a fallback. If it cannot identify the game window, it leaves your keys unchanged.
 - If the game starts without your mappings, check the Steam launch option, run `id -nG` to check for `input`, and see `~/.local/state/dreamlight-remap.log` for device and focus diagnostics.
-- To stop using the remapper, remove the launch option from Steam. Uninstall with `sudo pacman -R dreamlight-remap` on Packarch or `./uninstall.sh` for a source installation. Remove your account from the input group with `sudo gpasswd -d "$USER" input` only if you no longer need it for any other program.
+- To stop using the remapper, remove the launch option from Steam. Uninstall the package with `sudo pacman -R dreamlight-remap`. Remove your account from the input group with `sudo gpasswd -d "$USER" input` only if you no longer need it for any other program.
 
 ## License
 

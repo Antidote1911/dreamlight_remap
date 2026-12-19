@@ -1,8 +1,8 @@
 # Dreamlight Remap
 
 [![CI](https://github.com/Antidote1911/dreamlight_remap/actions/workflows/ci.yml/badge.svg)](https://github.com/Antidote1911/dreamlight_remap/actions/workflows/ci.yml)
-[![Latest version](https://img.shields.io/github/v/release/Antidote1911/dreamlight_remap?label=version&color=7953b7)](https://github.com/Antidote1911/dreamlight_remap/releases/latest)
-[![Release downloads](https://img.shields.io/github/downloads/Antidote1911/dreamlight_remap/total?label=downloads&color=087f80)](https://github.com/Antidote1911/dreamlight_remap/releases)
+[![Latest version](https://img.shields.io/github/v/release/Antidote1911/dreamlight_remap?label=version&color=7953b7&labelColor=41475f)](https://github.com/Antidote1911/dreamlight_remap/releases/latest)
+[![Release downloads](https://img.shields.io/github/downloads/Antidote1911/dreamlight_remap/total?label=downloads&color=087f80&labelColor=41475f)](https://github.com/Antidote1911/dreamlight_remap/releases)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20GPLv3-7953b7)](LICENSE)
 
 **Windows x64 and Linux** · [Lire en français](README.fr.md)

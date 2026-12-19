@@ -23,14 +23,6 @@ sudo usermod -aG input "$USER"
 
 Redémarre une fois pour prendre en compte le changement de groupe et charger le pilote des périphériques virtuels.
 
-### Passer d’une installation manuelle au paquet Packarch
-
-Si tu as utilisé `./install.sh`, l’ancien programme dans `/usr/local/bin` peut rester prioritaire sur celui du paquet dans `/usr/bin`. L’installation avec `yay` laisse la copie manuelle en place.
-
-1. Ferme le jeu et Dreamlight Remap. Avec le dépôt Packarch activé, lance `yay -Syu packarch/dreamlight-remap`. Vérifie que `pacman -Q dreamlight-remap` affiche la version installée avant de continuer.
-2. Dans le dossier des sources de l’ancienne installation, lance `./uninstall.sh`. Si tu n’as plus ce dossier, utilise le [script de désinstallation du dépôt](https://github.com/Antidote1911/dreamlight_remap/blob/master/uninstall.sh). Il retire la copie manuelle et conserve tes touches, ton thème et ton appartenance au groupe `input`.
-3. Garde `dreamlight-remap run %command%` dans Steam. Si tu utilisais encore `remap-jeu "Dreamlight" %command%`, remplace cette ancienne option. Dans un nouveau terminal, `command -v dreamlight-remap` doit afficher `/usr/bin/dreamlight-remap`.
-
 ### Depuis les sources
 
 Lance le script avec ton compte habituel. Il utilise `sudo` pour installer les dépendances, copier les fichiers système et configurer les droits d’accès.

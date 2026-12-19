@@ -23,14 +23,6 @@ sudo usermod -aG input "$USER"
 
 Reboot once to apply the group membership and load the virtual input driver.
 
-### Switch from a manual installation to Packarch
-
-If you used `./install.sh`, the old executable in `/usr/local/bin` can take priority over the package in `/usr/bin`. Installing with `yay` leaves the manual copy in place.
-
-1. Close the game and Dreamlight Remap. With the Packarch repository enabled, run `yay -Syu packarch/dreamlight-remap`. Check that `pacman -Q dreamlight-remap` reports the installed version before continuing.
-2. In your original source folder, run `./uninstall.sh`. If you no longer have that folder, use the [uninstall script from this repository](https://github.com/Antidote1911/dreamlight_remap/blob/master/uninstall.sh). It removes the manual installation and keeps your mappings, theme and group membership.
-3. Keep `dreamlight-remap run %command%` in Steam. Replace the old `remap-jeu "Dreamlight" %command%` option if you used it. In a new terminal, `command -v dreamlight-remap` should print `/usr/bin/dreamlight-remap`.
-
 ### From source
 
 Run the installer as your regular user. It uses `sudo` for dependencies, system files and input permissions.

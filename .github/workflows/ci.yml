@@ -78,6 +78,9 @@ jobs:
         shell: pwsh
         run: |
           $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          foreach ($dll in Get-ChildItem .\build\portable\*.dll) {
+            if (Test-Path "$env:SystemRoot\System32\$($dll.Name)") { throw "Bundled Windows DLL: $dll" }
+          }
           $dir = "$env:LOCALAPPDATA\Programs\Dreamlight Remap"
           $setup = Start-Process .\build\setup.exe -ArgumentList '/S' -Wait -PassThru
           if ($setup.ExitCode -ne 0) { throw "Installation failed" }

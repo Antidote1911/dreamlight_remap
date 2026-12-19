@@ -5,7 +5,7 @@
 [![Release downloads](https://img.shields.io/github/downloads/Antidote1911/dreamlight_remap/total?label=downloads&color=087f80&labelColor=41475f)](https://github.com/Antidote1911/dreamlight_remap/releases)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20GPLv3-7953b7)](LICENSE)
 
-**Windows x64 and Linux** · [Lire en français](README.fr.md)
+**Windows x64 and Linux** · [Download and quick guide](https://antidote1911.github.io/dreamlight_remap/) · [Lire en français](README.fr.md)
 
 Remap keyboard keys and mouse buttons for **Disney Dreamlight Valley** on Steam. For example, you can make a side mouse button send **E** to interact. Switch to Firefox or Discord and the button works as usual. Return to the game and your mapping is active again.
 

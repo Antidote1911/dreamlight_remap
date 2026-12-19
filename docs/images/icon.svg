@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="frame" x2="0" y2="1">
+      <stop stop-color="#c5a5ff"/><stop offset="1" stop-color="#7953b7"/>
+    </linearGradient>
+    <linearGradient id="key" x2="0" y2="1">
+      <stop stop-color="#fffcef"/><stop offset="1" stop-color="#d5e5ff"/>
+    </linearGradient>
+    <path id="spark" d="M0 -48 Q6 -7 39 0 Q6 7 0 48 Q-6 7 -39 0 Q-6 -7 0 -48Z"/>
+  </defs>
+  <g transform="rotate(-9 126 134)" stroke="#44266f" stroke-width="8">
+    <rect x="28" y="34" width="192" height="198" rx="43" fill="url(#frame)"/>
+    <rect x="30" y="26" width="188" height="174" rx="40" fill="url(#key)"/>
+    <rect x="44" y="40" width="160" height="146" rx="29" fill="none" stroke="#fff" stroke-width="5"/>
+    <use href="#spark" transform="translate(113 118) scale(1.15)" fill="#7446ae" stroke="none"/>
+    <use href="#spark" transform="translate(165 78) scale(.43)" fill="#e69b2e" stroke="none"/>
+  </g>
+  <use href="#spark" transform="translate(218 38) scale(.71)" fill="#ffdb6c" stroke="#6b408e" stroke-width="6"/>
+</svg>

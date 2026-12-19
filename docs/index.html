@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dreamlight Remap · Download and quick guide</title>
+  <meta name="description" content="Choose your own keys and mouse buttons for Disney Dreamlight Valley on Steam.">
+  <link rel="alternate" hreflang="fr" href="fr.html">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <header>
+    <nav aria-label="Main">
+      <a class="brand" href="#top"><img src="images/icon.svg" width="42" height="42" alt="">Dreamlight Remap</a>
+      <a class="guide-link" href="#guide"><svg class="icon" aria-hidden="true"><use href="images/symbols.svg#book"></use></svg>Quick guide</a>
+      <a class="language" href="fr.html" hreflang="fr" lang="fr"><svg class="icon" aria-hidden="true"><use href="images/symbols.svg#globe"></use></svg>Français</a>
+      <button id="theme" type="button" aria-label="Night theme" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="images/symbols.svg#moon"></use></svg><svg class="icon" aria-hidden="true"><use href="images/symbols.svg#sun"></use></svg></button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="intro">
+        <p class="edition"><svg class="icon" aria-hidden="true"><use href="images/symbols.svg#star"></use></svg>Version 3.1.1<svg class="icon" aria-hidden="true"><use href="images/symbols.svg#star"></use></svg></p>
+        <h1 id="name">Dreamlight <span><svg class="icon" aria-hidden="true"><use href="images/symbols.svg#flourish"></use></svg>Remap<svg class="icon" aria-hidden="true"><use href="images/symbols.svg#flourish"></use></svg></span></h1>
+        <p class="description">Choose your own keys and mouse buttons for <strong>Disney Dreamlight Valley</strong> on Steam.</p>
+        <div class="downloads" aria-label="Downloads" role="group">
+          <div class="platform">
+            <a class="button windows" href="https://github.com/Antidote1911/dreamlight_remap/releases/latest/download/setup.exe" aria-label="Download for Windows">
+              <svg class="icon" aria-hidden="true"><use href="images/symbols.svg#windows"></use></svg>Windows<svg class="icon" aria-hidden="true"><use href="images/symbols.svg#download"></use></svg>
+            </a>
+            <a class="alternative" href="https://github.com/Antidote1911/dreamlight_remap/releases/latest/download/dreamlight-remap-windows-x64.zip">Portable version</a>
+          </div>
+          <div class="platform">
+            <a class="button linux" href="https://github.com/Antidote1911/dreamlight_remap/releases/latest/download/dreamlight-remap-x86_64.AppImage" aria-label="Download for Linux">
+              <svg class="icon" aria-hidden="true"><use href="images/symbols.svg#linux"></use></svg>Linux<svg class="icon" aria-hidden="true"><use href="images/symbols.svg#download"></use></svg>
+            </a>
+            <a class="alternative" href="https://github.com/Antidote1911/dreamlight_remap/releases/latest/download/dreamlight-remap-linux-x64.tar.gz">Linux archive</a>
+          </div>
+        </div>
+      </div>
+      <a class="down" href="#guide" aria-label="Quick guide"><svg class="icon" aria-hidden="true"><use href="images/symbols.svg#arrow"></use></svg></a>
+    </section>
+    <section id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title"><svg class="icon" aria-hidden="true"><use href="images/symbols.svg#flourish"></use></svg>Quick guide<svg class="icon" aria-hidden="true"><use href="images/symbols.svg#flourish"></use></svg></h2>
+      <div class="walkthrough">
+        <div class="steps">
+          <details name="steps" data-day="vallee.png" data-night="baie.png" data-alt="The main window with the Ajouter une touche button" open>
+            <summary><span class="number">1</span>Open the app<svg class="icon" aria-hidden="true"><use href="images/symbols.svg#arrow"></use></svg></summary>
+            <p><strong>Windows</strong> · Open the downloaded installer, then launch Dreamlight Remap from the Start menu.</p>
+            <p><strong>Linux</strong> · Save the file where you want to keep it. In its properties, allow it to run as a program, then double-click it. <a href="https://github.com/Antidote1911/dreamlight_remap/blob/master/README.md#linux-x86-64-appimage">Linux help</a></p>
+          </details>
+          <details name="steps" data-day="images/example.webp" data-night="images/example-night.webp" data-alt="A side mouse button set to send the E key">
+            <summary><span class="number">2</span>Choose your keys<svg class="icon" aria-hidden="true"><use href="images/symbols.svg#arrow"></use></svg></summary>
+            <p>Click <b lang="fr">Ajouter une touche</b>. Under <b lang="fr">J’appuie sur</b>, press the key or mouse button you prefer. Under <b lang="fr">Le jeu reçoit</b>, press the key the game expects.</p>
+            <p>For example, use a side mouse button for <kbd>E</kbd> to interact. Click <b lang="fr">Enregistrer</b> to save, then <b lang="fr">Essayer</b> to try it out.</p>
+          </details>
+          <details name="steps" data-day="images/steam.webp" data-night="images/steam-night.webp" data-alt="The Steam guide and its Copier la commande button">
+            <summary><span class="number">3</span>Set up Steam<svg class="icon" aria-hidden="true"><use href="images/symbols.svg#arrow"></use></svg></summary>
+            <p>Open <b lang="fr">Guide Steam</b> and click <b lang="fr">Copier la commande</b>. In your Steam library, right-click Disney Dreamlight Valley and choose <b>Properties → General</b>.</p>
+            <p>Paste into <b>Launch Options</b> and start the game. Your new controls only work while the game is in focus. Clear that field to turn them off.</p>
+          </details>
+        </div>
+        <a id="preview" href="vallee.png" aria-label="View full screenshot">
+          <img src="vallee.png" width="760" height="616" alt="Dreamlight Remap settings" loading="lazy">
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Made with <span class="heart">♥</span> by <a href="https://github.com/Antidote1911">Antidote1911</a></span>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="images/symbols.svg#arrow"></use></svg></a>
+  </footer>
+</body>
+</html>

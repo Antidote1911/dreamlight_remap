@@ -5,7 +5,7 @@
 [![Téléchargements des versions publiées](https://img.shields.io/github/downloads/Antidote1911/dreamlight_remap/total?label=t%C3%A9l%C3%A9chargements&color=087f80&labelColor=41475f)](https://github.com/Antidote1911/dreamlight_remap/releases)
 [![Licence](https://img.shields.io/badge/licence-MIT%20OR%20GPLv3-7953b7)](LICENSE)
 
-**Windows 64 bits et Linux** · [Read in English](README.md)
+**Windows 64 bits et Linux** · [Téléchargement et mode d’emploi](https://antidote1911.github.io/dreamlight_remap/fr.html) · [Read in English](README.md)
 
 Personnalise les touches du clavier et les boutons de la souris dans **Disney Dreamlight Valley** sur Steam. Par exemple, tu peux utiliser un bouton latéral de la souris à la place de **E** pour interagir. Quand tu passes sur Firefox ou Discord, ce bouton reprend sa fonction habituelle. Le remappage reprend dès ton retour dans le jeu.
 

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Dreamlight Remap
+Comment=Choisir les touches de Disney Dreamlight Valley
+Exec=dreamlight-remap
+Icon=input-keyboard
+Terminal=false
+Categories=Game;Utility;

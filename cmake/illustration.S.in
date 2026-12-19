@@ -1,0 +1,14 @@
+.section .rodata
+.balign 8
+.global valley_png
+valley_png:
+.incbin "@CMAKE_CURRENT_SOURCE_DIR@/assets/vallee.png"
+.global valley_png_end
+valley_png_end:
+.balign 8
+.global cove_png
+cove_png:
+.incbin "@CMAKE_CURRENT_SOURCE_DIR@/assets/baie.png"
+.global cove_png_end
+cove_png_end:
+.section .note.GNU-stack,"",@progbits

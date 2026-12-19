@@ -1,0 +1,14 @@
+Dreamlight Remap
+Copyright (c) 2026 Antidote1911
+
+SPDX-License-Identifier: MIT OR GPL-3.0-only
+
+You may use Dreamlight Remap under either of the following licenses, at
+your option.
+
+  * MIT License (LICENSES/MIT.txt)
+  * GNU General Public License, version 3 (LICENSES/GPL-3.0-only.txt)
+
+The Wayland protocol description under third_party/wlr-protocols is
+distributed under its own license. Its copyright and permission notice
+are reproduced in LICENSES/wlr-protocols.txt.

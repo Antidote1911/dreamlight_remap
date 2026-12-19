@@ -1,6 +1,7 @@
 // Fenêtre X11 sans Xlib (reprise du trainer de DollyDbg) : le protocole est parlé directement
 // sur le socket Unix. Fonctionne aussi sous Wayland via XWayland.
 #include "window.hpp"
+#include "input_codes.h"
 
 #include <poll.h>
 #include <sys/socket.h>
@@ -15,6 +16,19 @@
 #include <fstream>
 
 namespace {
+
+// Bouton X11 -> code evdev.
+int mouseCode(int xButton)
+{
+    switch (xButton) {
+    case 1: return BTN_LEFT;
+    case 2: return BTN_MIDDLE;
+    case 3: return BTN_RIGHT;
+    case 8: return BTN_SIDE;
+    case 9: return BTN_EXTRA;
+    default: return -1;
+    }
+}
 
 struct Buf {
     std::vector<uint8_t> b;
@@ -366,8 +380,6 @@ struct Window::Impl {
 Window::Window() = default;
 Window::~Window() { close(); }
 
-uint32_t Window::keysym(int evdevCode) const { return d_ ? d_->sym(evdevCode + 8, 0) : 0; }
-
 uint32_t Window::keyChar(int evdevCode, unsigned state) const
 {
     if (!d_) return 0;
@@ -395,9 +407,9 @@ uint32_t Window::keyChar(int evdevCode, unsigned state) const
     return 0;
 }
 
-void Window::setClipboard(const std::string& text)
+bool Window::setClipboard(const std::string& text)
 {
-    if (!d_ || !d_->clipboard) return;
+    if (!d_ || !d_->clipboard) return false;
     d_->clipText = text;
     Buf b;
     b.u8(22); // SetSelectionOwner
@@ -406,7 +418,7 @@ void Window::setClipboard(const std::string& text)
     b.u32(d_->win);
     b.u32(d_->clipboard);
     b.u32(d_->lastTime);
-    d_->send(b);
+    return d_->send(b);
 }
 
 void Window::setDragArea(int x0, int y0, int x1, int y1)
@@ -571,8 +583,8 @@ bool Window::poll(std::vector<WinEvent>& events)
                 d_->send(u);
                 const uint32_t data[5] = {rd16(e + 20), rd16(e + 22), 8 /* MOVE */, 1, 1};
                 d_->wmMessage(d_->moveResize, data);
-            } else if (e[1] != 4 && e[1] != 5 && e[1] != 6 && e[1] != 7)
-                events.push_back({WinEvent::MouseDown, x, y, e[1]});
+            } else if (int code = mouseCode(e[1]); code >= 0)
+                events.push_back({WinEvent::MouseDown, x, y, code});
             if (e[1] == 4) events.push_back({WinEvent::Wheel, x, y, 1});
             if (e[1] == 5) events.push_back({WinEvent::Wheel, x, y, -1});
             break;

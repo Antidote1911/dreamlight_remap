@@ -80,6 +80,11 @@ static int runGame(int argc, char **argv)
 
 int main(int argc, char **argv)
 {
+    if (argc == 2 && std::strcmp(argv[1], "--version") == 0) {
+        std::printf("%s %s\n", APP_NAME, DREAMLIGHT_VERSION);
+        return 0;
+    }
+
     // Ancienne option Steam, uniquement via le lien de compatibilité.
     const char *name = std::strrchr(argv[0], '/');
     if (std::strcmp(name ? name + 1 : argv[0], "remap-jeu") == 0) {

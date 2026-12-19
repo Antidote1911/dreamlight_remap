@@ -1,0 +1,21 @@
+# Recenser aussi les dépendances indirectes de Cairo et de MinGW.
+set(CMAKE_GET_RUNTIME_DEPENDENCIES_PLATFORM windows+pe)
+set(CMAKE_GET_RUNTIME_DEPENDENCIES_TOOL objdump)
+set(CMAKE_GET_RUNTIME_DEPENDENCIES_COMMAND "@CMAKE_OBJDUMP@")
+set(search_dirs "@MINGW_BIN@" "@CAIRO_PREFIX@/bin")
+set(roots "@CMAKE_FIND_ROOT_PATH@")
+foreach(root IN LISTS roots)
+    list(APPEND search_dirs "${root}/bin")
+endforeach()
+file(GET_RUNTIME_DEPENDENCIES
+    EXECUTABLES "${CMAKE_INSTALL_PREFIX}/dreamlight-remap.exe"
+    DIRECTORIES ${search_dirs}
+    PRE_EXCLUDE_REGEXES "^(api-ms-|ext-ms-)"
+    POST_EXCLUDE_REGEXES ".*/[Ss][Yy][Ss][Tt][Ee][Mm]32/.*"
+    RESOLVED_DEPENDENCIES_VAR dlls
+    UNRESOLVED_DEPENDENCIES_VAR missing)
+# Une machine de compilation croisée ne possède pas les DLL système de Windows.
+if(missing AND NOT @CMAKE_CROSSCOMPILING@)
+    message(FATAL_ERROR "DLL introuvables : ${missing}")
+endif()
+file(INSTALL ${dlls} DESTINATION "${CMAKE_INSTALL_PREFIX}")

@@ -1,12 +1,13 @@
-#include "window_focus.h"
+#include "check.h"
+#include "input_codes.h"
 #include "pressed_keys.h"
 
-#include <cstdio>
-#include <linux/input-event-codes.h>
-#include <string>
+#ifdef _WIN32
+int testWindows();
+int testWindow();
+#else
+#include "window_focus.h"
 #include <xcb/xcb.h>
-
-#define CHECK(test) do { if (!(test)) { std::fprintf(stderr, "%s:%d %s\n", __FILE__, __LINE__, #test); return 1; } } while (0)
 
 // Uniquement sous Xvfb. Simuler des fenêtres portant toutes le même titre,
 // sans ouvrir le jeu ni accéder au clavier de la session.
@@ -43,8 +44,14 @@ static int testX11()
     return 0;
 }
 
+#endif
+
 int main(int argc, char **argv)
 {
+#ifdef _WIN32
+    if (argc > 1 && std::string(argv[1]) == "--window") return testWindow();
+    CHECK(testWindows() == 0);
+#else
     if (argc > 1 && std::string(argv[1]) == "--x11") return testX11();
     if (argc > 1 && std::string(argv[1]) == "--probe") {
         auto focus = WindowFocus::create();
@@ -61,14 +68,17 @@ int main(int argc, char **argv)
     CHECK(!isGameWindow("dreamlight-remap", "DREAMLIGHT REMAP"));
     CHECK(!isGameWindow("steam_app_14015901", ""));
     CHECK(!isGameWindow("", ""));
+#endif
 
     PressedKeys keys;
     CHECK(keys.route(KEY_Q, 1, KEY_A) == KEY_A);
+    CHECK(keys.pressed(KEY_Q));
     CHECK(keys.route(KEY_Q, 2, KEY_A) == KEY_A);
     CHECK(keys.cancelMappings() == std::vector<int>{KEY_A});
     CHECK(keys.route(KEY_Q, 2, KEY_Q) == NOTHING);
     CHECK(keys.route(KEY_Q, 1, KEY_Q) == NOTHING);
     CHECK(keys.route(KEY_Q, 0, KEY_Q) == NOTHING);
+    CHECK(!keys.pressed(KEY_Q));
     CHECK(keys.route(KEY_Q, 1, KEY_Q) == KEY_Q);
     CHECK(keys.route(KEY_Q, 0, KEY_A) == KEY_Q);
     CHECK(keys.route(KEY_Q, 1, NOTHING) == NOTHING);

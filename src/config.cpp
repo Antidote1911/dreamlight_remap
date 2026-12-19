@@ -7,7 +7,37 @@
 #include <fstream>
 #include <sstream>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 namespace fs = std::filesystem;
+
+#ifdef _WIN32
+static fs::path configDir()
+{
+    const wchar_t *base = _wgetenv(L"APPDATA");
+    return fs::path(base && *base ? base : L".") / L"dreamlight-remap";
+}
+
+static fs::path configPath()
+{
+    const wchar_t *path = _wgetenv(L"DREAMLIGHT_REMAP_CONFIG");
+    return path && *path ? fs::path(path) : configDir() / "config.json";
+}
+
+static fs::path logPath() { return configDir() / "dreamlight-remap.log"; }
+
+std::string steamOption()
+{
+    std::wstring path(32768, L'\0');
+    DWORD length = GetModuleFileNameW(nullptr, path.data(), path.size());
+    if (!length || length >= path.size()) return {};
+    path.resize(length);
+    const auto utf8 = fs::path(path).u8string();
+    return "\"" + std::string(utf8.begin(), utf8.end()) + "\" run %command%";
+}
+#else
 
 static std::string envOr(const char *name, const std::string &fallback)
 {
@@ -17,11 +47,26 @@ static std::string envOr(const char *name, const std::string &fallback)
 
 static std::string home() { return envOr("HOME", "."); }
 
-std::string configDir() { return envOr("XDG_CONFIG_HOME", home() + "/.config") + "/dreamlight-remap"; }
+static fs::path configDir() { return envOr("XDG_CONFIG_HOME", home() + "/.config") + "/dreamlight-remap"; }
 
-static std::string configPath() { return envOr("DREAMLIGHT_REMAP_CONFIG", configDir() + "/config.json"); }
+static fs::path configPath() { return envOr("DREAMLIGHT_REMAP_CONFIG", (configDir() / "config.json").string()); }
 
 static std::string logPath() { return envOr("XDG_STATE_HOME", home() + "/.local/state") + "/dreamlight-remap.log"; }
+
+std::string steamOption()
+{
+    const auto image = envOr("DREAMLIGHT_REMAP_APPIMAGE", "");
+    if (image.empty()) return "dreamlight-remap run %command%";
+
+    // Steam interprète l'option de lancement avec le shell.
+    std::string command = "\"";
+    for (char c : image) {
+        if (c == '"' || c == '\\' || c == '$' || c == '`') command += '\\';
+        command += c;
+    }
+    return command + "\" run %command%";
+}
+#endif
 
 // --------------------------------------------------------------------------- mini JSON
 // Juste ce qu'il faut pour {"mappings": [{"label": "...", "from": 42, ...}, ...]}.
@@ -188,7 +233,8 @@ static bool writeSettings(const fs::path &path, const std::string &contents)
     std::error_code ec;
     if (path.has_parent_path()) fs::create_directories(path.parent_path(), ec);
     if (ec) return false;
-    const fs::path tmp = path.string() + ".tmp";
+    fs::path tmp = path;
+    tmp += ".tmp";
     std::ofstream f(tmp, std::ios::trunc);
     f << contents;
     f.close();
@@ -200,7 +246,7 @@ static bool writeSettings(const fs::path &path, const std::string &contents)
 // Le thème appartient à l'interface, indépendamment du profil de touches.
 Theme loadTheme()
 {
-    std::ifstream file(configDir() + "/theme");
+    std::ifstream file(configDir() / "theme");
     std::string value;
     file >> value;
     return value == "baie" ? Theme::Cove : Theme::Valley;
@@ -208,7 +254,7 @@ Theme loadTheme()
 
 bool saveTheme(Theme theme)
 {
-    return writeSettings(configDir() + "/theme", theme == Theme::Cove ? "baie\n" : "vallee\n");
+    return writeSettings(configDir() / "theme", theme == Theme::Cove ? "baie\n" : "vallee\n");
 }
 
 void saveConfig(const std::vector<Mapping> &mappings)

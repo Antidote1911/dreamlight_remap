@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+# Steam doit relancer le fichier téléchargé, sans dépendre du montage temporaire.
+binary="${APPDIR:-$(dirname "$0")}/usr/bin/dreamlight-remap"
+if [ "${1-}" != run ]; then
+    export DREAMLIGHT_REMAP_APPIMAGE="${APPIMAGE-}"
+fi
+# Le jeu et Proton doivent retrouver leur propre environnement.
+unset APPIMAGE APPDIR ARGV0 OWD APPIMAGE_EXTRACT_AND_RUN
+exec "$binary" "$@"

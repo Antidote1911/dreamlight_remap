@@ -1,4 +1,8 @@
+#ifdef _WIN32
+.section .rdata,"dr"
+#else
 .section .rodata
+#endif
 .balign 8
 .global valley_png
 valley_png:
@@ -11,4 +15,6 @@ cove_png:
 .incbin "@CMAKE_CURRENT_SOURCE_DIR@/assets/baie.png"
 .global cove_png_end
 cove_png_end:
+#ifndef _WIN32
 .section .note.GNU-stack,"",@progbits
+#endif

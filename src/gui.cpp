@@ -1,18 +1,22 @@
 #include "gui.h"
 
 #include "config.h"
+#include "input_codes.h"
+#ifdef _WIN32
+#include "win32/remapper.h"
+#else
 #include "remapper.h"
 #include "window_focus.h"
+#endif
 #include "ui/canvas.hpp"
 #include "ui/garden.hpp"
 #include "ui/cove.hpp"
 #include "ui/window.hpp"
 
-#include <linux/input-event-codes.h>
-
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
+#include <fstream>
 #include <memory>
 #include <thread>
 
@@ -96,19 +100,6 @@ std::string friendlyName(int code)
     return {};
 }
 
-// Bouton X11 -> code evdev.
-int mouseCode(int xButton)
-{
-    switch (xButton) {
-    case 1: return BTN_LEFT;
-    case 2: return BTN_MIDDLE;
-    case 3: return BTN_RIGHT;
-    case 8: return BTN_SIDE;
-    case 9: return BTN_EXTRA;
-    default: return -1;
-    }
-}
-
 // --------------------------------------------------------------------------- application
 
 struct Button {
@@ -134,8 +125,8 @@ public:
         applyTheme(loadTheme());
         const bool headless = !opt_.screenshot.empty();
         if (!headless) {
-            if (!win_.open(cv_.w, cv_.h, "DREAMLIGHT REMAP")) {
-                std::fprintf(stderr, "dreamlight-remap : impossible d'ouvrir la fenêtre (pas d'écran X11 / XWayland ?)\n");
+            if (!win_.open(cv_.w, cv_.h, std::string(APP_NAME) + " " DREAMLIGHT_VERSION)) {
+                std::fprintf(stderr, "dreamlight-remap : impossible d'ouvrir la fenêtre\n");
                 return 1;
             }
             win_.setDragArea(0, 0, kW - 2 * kBtn - 20, kPanelY); // l'en-tête sert de barre de titre
@@ -157,6 +148,7 @@ private:
     using Clock = std::chrono::steady_clock;
 
     GuiOptions opt_;
+    const std::string steamOption_ = steamOption();
     std::vector<Mapping> mappings_;
     Window win_;
     Canvas cv_;
@@ -187,7 +179,9 @@ private:
 
     // Essai.
     std::unique_ptr<Remapper> remapper_;
+#ifndef _WIN32
     std::thread worker_;
+#endif
     double testStart_ = 0;
     struct Received {
         std::string name;
@@ -304,20 +298,24 @@ private:
             say("Ajoute d'abord au moins une touche.", true);
             return;
         }
+#ifndef _WIN32
         auto focus = WindowFocus::create();
         if (!focus) {
             say("Impossible de vérifier la fenêtre active. Essai annulé.", true);
             return;
         }
+#endif
         auto r = std::make_unique<Remapper>(mappings_);
         if (!r->start()) {
-            say("Clavier ou souris inaccessible. Reconnecte-toi après l’installation.", true);
+            say("Impossible d’activer le remappage du clavier ou de la souris.", true);
             return;
         }
         remapper_ = std::move(r);
+#ifndef _WIN32
         worker_ = std::thread([r = remapper_.get(), focus = std::move(focus)] {
             r->loop([] { return true; }, [&] { return focus->focused(WindowFocus::Settings); });
         });
+#endif
         testStart_ = now();
         received_.clear();
         screen_ = Screen::Test;
@@ -327,8 +325,10 @@ private:
     void stopTest()
     {
         if (!remapper_) return;
+#ifndef _WIN32
         remapper_->stop();
         if (worker_.joinable()) worker_.join();
+#endif
         remapper_.reset();
         if (screen_ == Screen::Test) screen_ = Screen::List;
     }
@@ -420,10 +420,10 @@ private:
 
     // ----------------------------------------------------------------- événements
 
-    void click(int x, int y, int xButton)
+    void click(int x, int y, int button)
     {
         const double t = now();
-        if (xButton == 1) {
+        if (button == BTN_LEFT) {
             if (overWinButton(x, y) == 2) {
                 closed_ = true;
                 return;
@@ -436,25 +436,23 @@ private:
         if (choosingTheme_) {
             choosingTheme_ = false;
             const int item = themeAt(x, y);
-            if (xButton == 1 && item >= 0) chooseTheme(item == 0 ? Theme::Valley : Theme::Cove);
+            if (button == BTN_LEFT && item >= 0) chooseTheme(item == 0 ? Theme::Valley : Theme::Cove);
             return;
         }
-        if (xButton == 1 && overThemes(x, y)) {
+        if (button == BTN_LEFT && overThemes(x, y)) {
             openThemes();
             return;
         }
         // Capture : n'importe quel bouton de la souris, dans le panneau.
         if (screen_ == Screen::Capture && inPanel(x, y)) {
-            const int code = mouseCode(xButton);
-            if (code >= 0) captured(code, friendlyName(code));
+            captured(button, friendlyName(button));
             return;
         }
         if (screen_ == Screen::Test && inPanel(x, y)) {
-            const int code = mouseCode(xButton);
-            if (code >= 0) received(friendlyName(code));
+            received(friendlyName(button));
             return;
         }
-        if (xButton != 1) return;
+        if (button != BTN_LEFT) return;
 
         if (const Button *b = buttonAt(x, y)) {
             switch (b->id) {
@@ -469,8 +467,10 @@ private:
                 break;
             case BTest: startTest(); break;
             case BCopy:
-                win_.setClipboard(STEAM_OPTION);
-                say("Commande copiée. Colle-la dans les options de lancement Steam.");
+                if (!steamOption_.empty() && win_.setClipboard(steamOption_))
+                    say("Commande copiée. Colle-la dans les options de lancement Steam.");
+                else
+                    say("Impossible de copier la commande. Réessaie.", true);
                 break;
             case BCancel:
                 screen_ = Screen::List;
@@ -556,7 +556,7 @@ private:
                 save();
             } else if (code == KEY_BACKSPACE) {
                 popCodepoint(draft_.label);
-            } else if (!(state & 4)) { // pas de raccourcis Ctrl
+            } else if (!(state & 4) || (state & 0x80)) { // Alt Gr peut aussi activer Ctrl
                 const uint32_t cp = win_.keyChar(code, state);
                 if (cp >= ' ' && cp != 0x7F && cp <= 0x10FFFF && !(cp >= 0xD800 && cp <= 0xDFFF) && codepointCount(draft_.label) < 40) appendUtf8(draft_.label, cp);
             }
@@ -649,15 +649,15 @@ private:
         const double t0 = std::getenv("DREAMLIGHT_T") ? std::atof(std::getenv("DREAMLIGHT_T")) : 1.5;
         layoutButtons();
         draw(t0);
-        FILE *f = std::fopen(opt_.screenshot.c_str(), "wb");
+        std::ofstream f(opt_.screenshot, std::ios::binary);
         if (!f) return 1;
-        std::fprintf(f, "P6\n%d %d\n255\n", cv_.w, cv_.h);
+        f << "P6\n" << cv_.w << ' ' << cv_.h << "\n255\n";
         for (uint32_t p : cv_.px) {
             unsigned char c[3] = {static_cast<unsigned char>(p >> 16), static_cast<unsigned char>(p >> 8), static_cast<unsigned char>(p)};
-            std::fwrite(c, 1, 3, f);
+            f.write(reinterpret_cast<const char *>(c), 3);
         }
-        std::fclose(f);
-        return 0;
+        f.close();
+        return f ? 0 : 1;
     }
 
     // ----------------------------------------------------------------- rendu
@@ -871,7 +871,12 @@ private:
         step(3, 341, "Colle cette commande dans les options de lancement.");
         cv_.box(124, 376, 512, 46, 11, atSea() ? 0x081C2C : 0xEFE8FF);
         cv_.outline(124, 376, 512, 46, 11, palette_.line);
-        cv_.text(kW / 2, 399, STEAM_OPTION, 16, palette_.ink, Bold, Center);
+        cv_.font(16, Bold);
+        std::string preview = steamOption_;
+        const auto slash = preview.find_last_of("/\\");
+        if (slash != std::string::npos && cv_.measure(preview) > 492)
+            preview = "\"…" + preview.substr(slash);
+        cv_.text(kW / 2, 399, preview, 16, palette_.ink, Bold, Center, 492);
     }
     void drawValley(double t)
     {
@@ -897,6 +902,8 @@ private:
         cv_.begin(background(theme_));
         if (atSea()) drawCove(cv_, t);
         else drawValley(t);
+
+        cv_.text(atSea() ? 258 : 244, 32, "Version " DREAMLIGHT_VERSION, 13, palette_.ink, Bold, Center);
 
         const int over = overWinButton(mouseX_, mouseY_);
         for (int id : {1, 2}) {

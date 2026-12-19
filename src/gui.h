@@ -1,9 +1,10 @@
 #pragma once
+#include <filesystem>
 #include <string>
 
 struct GuiOptions {
     // Tests : rend l'écran demandé sans fenêtre, l'enregistre en PPM puis quitte.
-    std::string screenshot;
+    std::filesystem::path screenshot;
     std::string screen; // list, edit, capture, test, info, copy, themes
 };
 

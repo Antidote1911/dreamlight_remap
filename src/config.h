@@ -4,7 +4,7 @@
 
 inline constexpr int NOTHING = 0; // code « ne rien envoyer » : la touche est désactivée
 inline constexpr const char *APP_NAME = "Dreamlight Remap";
-inline constexpr const char *STEAM_OPTION = "dreamlight-remap run %command%";
+std::string steamOption();
 inline constexpr const char *UINPUT_PREFIX = "dreamlight-remap";
 
 struct Mapping {
@@ -20,7 +20,6 @@ enum class Theme { Valley, Cove };
 Theme loadTheme();
 bool saveTheme(Theme theme);
 
-std::string configDir();
 std::vector<Mapping> loadConfig();
 void saveConfig(const std::vector<Mapping> &mappings);
 void logLine(const std::string &msg);

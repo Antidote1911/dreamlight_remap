@@ -16,6 +16,8 @@ class PressedKeys {
     }
 
 public:
+    bool pressed(int source) const { return held.contains(source); }
+
     int route(int source, int value, int target)
     {
         if (value == 1) {

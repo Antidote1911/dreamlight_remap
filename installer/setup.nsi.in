@@ -1,0 +1,63 @@
+Unicode True
+RequestExecutionLevel user
+ManifestDPIAware true
+SetCompressor /SOLID lzma
+
+!include "MUI2.nsh"
+!include "x64.nsh"
+!define APP "Dreamlight Remap"
+!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\DreamlightRemap"
+
+Name "${APP} @PROJECT_VERSION@"
+OutFile "setup.exe"
+InstallDir "$LOCALAPPDATA\Programs\${APP}"
+InstallDirRegKey HKCU "${UNINSTALL_KEY}" "InstallLocation"
+VIProductVersion "@WIN_VERSION@"
+VIAddVersionKey "ProductName" "${APP}"
+VIAddVersionKey "ProductVersion" "@PROJECT_VERSION@"
+VIAddVersionKey "FileDescription" "${APP} Setup"
+VIAddVersionKey "FileVersion" "@PROJECT_VERSION@"
+VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 Antidote1911"
+
+!insertmacro MUI_PAGE_WELCOME
+!insertmacro MUI_PAGE_DIRECTORY
+!insertmacro MUI_PAGE_INSTFILES
+!define MUI_FINISHPAGE_RUN "$INSTDIR\dreamlight-remap.exe"
+!insertmacro MUI_PAGE_FINISH
+!insertmacro MUI_UNPAGE_CONFIRM
+!insertmacro MUI_UNPAGE_INSTFILES
+!insertmacro MUI_LANGUAGE "French"
+!insertmacro MUI_LANGUAGE "English"
+
+Function .onInit
+    ${IfNot} ${RunningX64}
+        MessageBox MB_ICONSTOP "Dreamlight Remap nécessite Windows 64 bits." /SD IDOK
+        Abort
+    ${EndIf}
+FunctionEnd
+
+Section
+    SetShellVarContext current
+    SetOutPath "$INSTDIR"
+    File /r "portable\*"
+    WriteUninstaller "$INSTDIR\Uninstall.exe"
+    CreateShortcut "$SMPROGRAMS\${APP}.lnk" "$INSTDIR\dreamlight-remap.exe"
+    WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "${APP}"
+    WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "@PROJECT_VERSION@"
+    WriteRegStr HKCU "${UNINSTALL_KEY}" "Publisher" "Antidote1911"
+    WriteRegStr HKCU "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
+    WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\dreamlight-remap.exe"
+    WriteRegStr HKCU "${UNINSTALL_KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+    WriteRegStr HKCU "${UNINSTALL_KEY}" "QuietUninstallString" '"$INSTDIR\Uninstall.exe" /S'
+    WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
+    WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoRepair" 1
+SectionEnd
+
+Section "Uninstall"
+    SetShellVarContext current
+    Delete "$SMPROGRAMS\${APP}.lnk"
+    DeleteRegKey HKCU "${UNINSTALL_KEY}"
+    !include "uninstall-files.nsh"
+    Delete "$INSTDIR\Uninstall.exe"
+    RMDir "$INSTDIR"
+SectionEnd

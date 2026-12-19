@@ -3,6 +3,6 @@ Type=Application
 Name=Dreamlight Remap
 Comment=Choisir les touches de Disney Dreamlight Valley
 Exec=dreamlight-remap
-Icon=input-keyboard
+Icon=dreamlight-remap
 Terminal=false
 Categories=Game;Utility;

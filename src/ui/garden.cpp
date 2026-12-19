@@ -109,15 +109,15 @@ void kitten(Canvas &c, double t, bool right)
     tail(rim, 7.8);
     tail(fur, 5.7);
 
-    auto legs = [&](bool far) {
+    auto legs = [&](bool farSide) {
         for (int d : {-1, 1}) {
-            const double a = stride + (far ? pi : 0) + (d == 1 ? pi : 0);
-            const double base = d * 10 + (far ? 3 : -1) * direction;
+            const double a = stride + (farSide ? pi : 0) + (d == 1 ? pi : 0);
+            const double base = d * 10 + (farSide ? 3 : -1) * direction;
             const double foot = base + 4 * pace * std::cos(a) * direction;
             const double lift = 4 * pace * std::max(0., std::sin(a));
             c.line(base, -10 + bob, foot, -3 - lift, rim, 7.2);
-            c.line(base, -10 + bob, foot, -3 - lift, far ? shade : fur, 5.4);
-            ellipse(c, foot + direction, -2.2 - lift, 3.7, 2.35, far ? shade : bib);
+            c.line(base, -10 + bob, foot, -3 - lift, farSide ? shade : fur, 5.4);
+            ellipse(c, foot + direction, -2.2 - lift, 3.7, 2.35, farSide ? shade : bib);
         }
     };
     legs(true);

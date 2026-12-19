@@ -121,13 +121,12 @@ void title(Canvas &c)
     c.font(41, Serif);
     auto *cr = c.cr;
     cairo_move_to(cr, std::round(258 - c.measure(name) / 2), 87);
-    cairo_text_path(cr, name);
     auto *g = cairo_pattern_create_linear(0, 59, 0, 96);
     cairo_pattern_add_color_stop_rgb(g, 0, 1, 1, 0.89);
     cairo_pattern_add_color_stop_rgb(g, 0.54, 1, 0.87, 0.54);
     cairo_pattern_add_color_stop_rgb(g, 1, 0.98, 0.63, 0.27);
     cairo_set_source(cr, g);
-    cairo_fill(cr);
+    cairo_show_text(cr, name);
     cairo_pattern_destroy(g);
     c.text(258, 113, "Disney Dreamlight Valley", 15, 0xACF5E9, Bold, Center);
     for (int d : {-1, 1}) {

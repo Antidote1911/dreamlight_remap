@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    # Build against glibc 2.35 for compatibility with older desktops.
+    container: ubuntu:22.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      LANG: C.UTF-8
+    steps:
+      - name: Install build and X11 test dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates build-essential cmake ninja-build \
+            pkg-config libcairo2-dev libwayland-dev libwayland-bin libxcb1-dev xvfb xauth xdotool xclip \
+            fonts-liberation desktop-file-utils file
+      - uses: actions/checkout@v7
+      - name: Build and test
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure --no-tests=error
+      - name: Build and test the AppImage without FUSE
+        run: |
+          cmake --build build --target appimage
+          timeout 45 xvfb-run -a -s "-screen 0 1280x900x24" tests/appimage.sh build/dreamlight-remap-x86_64.AppImage
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: build/dreamlight-remap-x86_64.AppImage
+          if-no-files-found: error
+      - name: Package Linux executable and desktop entry
+        run: |
+          cmake --install build --prefix dist
+          cp -r LICENSE LICENSES README.md README.fr.md dist/
+          tar -czf dreamlight-remap-linux-x64.tar.gz -C dist .
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: dreamlight-remap-linux-x64.tar.gz
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-cairo
+            mingw-w64-ucrt-x86_64-nsis
+      - name: Build and test
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure --no-tests=error
+      - name: Build portable Windows package and NSIS installer
+        run: cmake --build build --target setup
+      - name: Install, start and uninstall without MSYS2 on PATH
+        timeout-minutes: 3
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          $dir = "$env:LOCALAPPDATA\Programs\Dreamlight Remap"
+          $setup = Start-Process .\build\setup.exe -ArgumentList '/S' -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Installation failed" }
+          $app = Start-Process "$dir\dreamlight-remap.exe" -WorkingDirectory $PWD.Path -ArgumentList '--screen info --screenshot steam.ppm' -Wait -PassThru
+          if ($app.ExitCode -ne 0 -or !(Test-Path steam.ppm)) { throw "Application failed to start" }
+          $uninstall = Start-Process "$dir\Uninstall.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($uninstall.ExitCode -ne 0 -or (Test-Path "$dir\dreamlight-remap.exe")) { throw "Uninstall failed" }
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: build/setup.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dreamlight-remap-windows-x64
+          path: build/portable/
+          if-no-files-found: error

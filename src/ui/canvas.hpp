@@ -1,6 +1,9 @@
 #pragma once
 
 #include <cairo/cairo.h>
+#ifdef _WIN32
+#include <cairo/cairo-win32.h>
+#endif
 #include <cstring>
 
 #include <algorithm>
@@ -70,11 +73,14 @@ inline void popCodepoint(std::string& s)
 enum Face { Regular, Bold, Serif, Italic, Title };
 enum Align { Left, Center, Right };
 
-// Le tampon X11 et la surface Cairo utilisent le même format 0x00RRGGBB.
+// Le tampon de la fenêtre et la surface Cairo utilisent le même format 0x00RRGGBB.
 struct Canvas {
     int w = 0, h = 0;
     std::vector<uint32_t> px;
     cairo_t *cr = nullptr;
+#ifdef _WIN32
+    cairo_font_face_t *fonts[Title + 1]{};
+#endif
     struct DestroySurface {
         void operator()(cairo_surface_t *surface) const { cairo_surface_destroy(surface); }
     };
@@ -86,6 +92,9 @@ struct Canvas {
     ~Canvas()
     {
         if (cr) cairo_destroy(cr);
+#ifdef _WIN32
+        for (auto *font : fonts) if (font) cairo_font_face_destroy(font);
+#endif
     }
 
     void init(int width, int height)
@@ -200,11 +209,26 @@ struct Canvas {
     }
     void font(double size, Face face)
     {
-        const char *family = face == Title || face == Italic || face == Serif ? "Liberation Serif" : "sans-serif";
+        const bool serif = face == Title || face == Italic || face == Serif;
         const bool italic = face == Title || face == Italic;
         const bool bold = face == Title || face == Serif || face == Bold;
-        cairo_select_font_face(cr, family, italic ? CAIRO_FONT_SLANT_ITALIC : CAIRO_FONT_SLANT_NORMAL,
+#ifdef _WIN32
+        // Charger les polices de Windows sans dépendre de la configuration de Fontconfig de MSYS2.
+        if (!fonts[face]) {
+            LOGFONTW spec{};
+            spec.lfCharSet = DEFAULT_CHARSET;
+            spec.lfWeight = bold ? FW_BOLD : FW_NORMAL;
+            spec.lfItalic = italic;
+            spec.lfOutPrecision = OUT_TT_ONLY_PRECIS;
+            lstrcpynW(spec.lfFaceName, serif ? L"Times New Roman" : L"Arial", LF_FACESIZE);
+            fonts[face] = cairo_win32_font_face_create_for_logfontw(&spec);
+        }
+        cairo_set_font_face(cr, fonts[face]);
+#else
+        cairo_select_font_face(cr, serif ? "Liberation Serif" : "sans-serif",
+                               italic ? CAIRO_FONT_SLANT_ITALIC : CAIRO_FONT_SLANT_NORMAL,
                                bold ? CAIRO_FONT_WEIGHT_BOLD : CAIRO_FONT_WEIGHT_NORMAL);
+#endif
         cairo_set_font_size(cr, size);
     }
     double measure(const std::string &s)

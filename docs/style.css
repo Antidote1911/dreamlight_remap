@@ -65,6 +65,8 @@ nav a { display: flex; align-items: center; gap: 9px; min-height: 44px }
 .brand img { transition: transform .3s }
 .brand:hover img { transform: rotate(12deg) }
 .guide-link::after { content: ''; height: 20px; margin-left: 21px; border-right: 1px solid var(--rule) }
+.github { width: 32px; justify-content: center }
+.github .icon { width: 24px; height: 24px }
 nav a:hover, footer a:hover { color: var(--purple) }
 #theme, .down {
   border-radius: 50%;

@@ -26,12 +26,15 @@ VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 Antidote1911"
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
-!insertmacro MUI_LANGUAGE "French"
 !insertmacro MUI_LANGUAGE "English"
+!insertmacro MUI_LANGUAGE "French"
+
+LangString RequiresX64 ${LANG_ENGLISH} "Dreamlight Remap requires 64-bit Windows."
+LangString RequiresX64 ${LANG_FRENCH} "Dreamlight Remap nécessite Windows 64 bits."
 
 Function .onInit
     ${IfNot} ${RunningX64}
-        MessageBox MB_ICONSTOP "Dreamlight Remap nécessite Windows 64 bits." /SD IDOK
+        MessageBox MB_ICONSTOP "$(RequiresX64)" /SD IDOK
         Abort
     ${EndIf}
 FunctionEnd

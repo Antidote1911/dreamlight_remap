@@ -9,9 +9,9 @@
 
 Remap keyboard keys and mouse buttons for **Disney Dreamlight Valley** on Steam. For example, you can make a side mouse button send **E** to interact. Switch to Firefox or Discord and the button works as usual. Return to the game and your mapping is active again.
 
-| Vallée enchantée | Baie des fées |
+| Enchanted Valley | Fairy Cove |
 |:---:|:---:|
-| [![Daytime theme showing five example mappings, including a mouse button mapped to E](docs/vallee.png)](docs/vallee.png) | [![Moonlit pirate theme with a ship, fairies and a compass](docs/baie.png)](docs/baie.png) |
+| [![Five example mappings in Enchanted Valley, including a side mouse button mapped to E](docs/images/en/mappings.webp)](docs/images/en/mappings.webp) | [![The same mappings in Fairy Cove, with a moonlit pirate ship](docs/images/en/mappings-night.webp)](docs/images/en/mappings-night.webp) |
 
 ## Download Dreamlight Remap
 
@@ -49,12 +49,12 @@ Reboot to load the module and apply the permissions. You can then remove the `sq
 
 ## Set up the game
 
-The settings window is in French.
+Dreamlight Remap opens in **English** by default. Click **Français** at the bottom of the window to switch to French. Click **English** to switch back. You can also press **F3** on the main screen. The app remembers your choice and keeps your mappings and action names.
 
-1. Open **Dreamlight Remap** and click **Ajouter une touche**. Give the action a name if you like.
-2. Click **J’appuie sur** and press the key or mouse button you want to use. Under **Le jeu reçoit**, choose what the game should receive. **Désactiver** suppresses that input in the game.
-3. Click **Enregistrer**. Use **Essayer** to test your mappings in the app. The test stops when you switch windows or after one minute.
-4. Open **Guide Steam** and click **Copier la commande**. In the Steam library, right-click the game, go to **Properties → General → Launch Options** and paste the copied command.
+1. Click **Add mapping**. Optionally, name the action, for example **Interact**.
+2. Click **Choose a key** next to **I press**, then press a key or click a mouse button inside the box. Next to **Game receives**, select the key you want to send, such as **E**. Choose **Disable** to block the input in the game.
+3. Click **Save**, then **Test** to try your mappings in the app. The test stops when you switch windows or after one minute.
+4. Open **Steam guide** and click **Copy command**. In your Steam library, right-click the game, go to **Properties → General → Launch Options** and paste the copied command.
 
    | System | Launch option |
    |---|---|
@@ -68,9 +68,9 @@ Launch the game from Steam. You can close the settings window. Restart the game 
 
 ## Themes and settings
 
-Click **Thèmes** or press **F2** on the main screen. Choose **Vallée enchantée** for the castle, cats and butterflies, or **Baie des fées** for the pirate ship, lanterns and fairies. You can use the arrow keys and Enter, or Escape to cancel.
+Click **Themes** or press **F2** on the main screen. Choose **Enchanted Valley** for the castle, cats and butterflies, or **Fairy Cove** for the pirate ship, lanterns and fairies. You can use the arrow keys and Enter, or Escape to cancel.
 
-The app saves mappings in `config.json` and the theme in `theme`. Look in `%APPDATA%\dreamlight-remap` on Windows or `~/.config/dreamlight-remap` on Linux (or `$XDG_CONFIG_HOME/dreamlight-remap`).
+The app saves mappings in `config.json`, the theme in `theme` and the language in `language` (`en` or `fr`). Look in `%APPDATA%\dreamlight-remap` on Windows or `~/.config/dreamlight-remap` on Linux (or `$XDG_CONFIG_HOME/dreamlight-remap`).
 
 ## Troubleshooting
 
@@ -115,6 +115,8 @@ ctest --test-dir build --output-on-failure
 On Windows, `cmake --build build --target setup` creates the installer at `build/setup.exe` and the portable version in `build/portable/`.
 
 On Linux x86-64, `cmake --build build --target appimage` produces `build/dreamlight-remap-x86_64.AppImage`. The first build of this target downloads and verifies linuxdeploy and the AppImage runtime. CI also tests the Steam guide and launching without FUSE.
+
+To refresh the README and website screenshots, run `tools/screenshots.sh build/dreamlight-remap` on Linux with ImageMagick 7. It renders both languages and themes using a temporary profile.
 
 ## License
 

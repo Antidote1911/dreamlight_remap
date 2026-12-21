@@ -257,6 +257,19 @@ bool saveTheme(Theme theme)
     return writeSettings(configDir() / "theme", theme == Theme::Cove ? "baie\n" : "vallee\n");
 }
 
+Language loadLanguage()
+{
+    std::ifstream file(configDir() / "language");
+    std::string value;
+    file >> value;
+    return value == "fr" ? Language::French : Language::English;
+}
+
+bool saveLanguage(Language language)
+{
+    return writeSettings(configDir() / "language", language == Language::French ? "fr\n" : "en\n");
+}
+
 void saveConfig(const std::vector<Mapping> &mappings)
 {
     std::string json = "{\n  \"mappings\": [";

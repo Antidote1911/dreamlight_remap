@@ -20,6 +20,20 @@ enum class Theme { Valley, Cove };
 Theme loadTheme();
 bool saveTheme(Theme theme);
 
+enum class Language { English, French };
+Language loadLanguage();
+bool saveLanguage(Language language);
+
+struct Translator {
+    Language language = loadLanguage();
+
+    template<typename Char>
+    const Char *operator()(const Char *english, const Char *french) const
+    {
+        return language == Language::French ? french : english;
+    }
+};
+
 std::vector<Mapping> loadConfig();
 void saveConfig(const std::vector<Mapping> &mappings);
 void logLine(const std::string &msg);

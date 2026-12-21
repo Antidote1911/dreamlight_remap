@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(dreamlight-remap VERSION 3.1.1 LANGUAGES C CXX ASM)
+project(dreamlight-remap VERSION 3.2.0 LANGUAGES C CXX ASM)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -50,6 +50,7 @@ if(WIN32)
     configure_file(cmake/WindowsRuntime.cmake.in WindowsRuntime.cmake @ONLY)
     install(SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/WindowsRuntime.cmake")
     install(FILES LICENSE README.md README.fr.md DESTINATION .)
+    install(DIRECTORY docs/images DESTINATION docs FILES_MATCHING PATTERN "mappings*.webp")
     install(DIRECTORY LICENSES DESTINATION .)
     foreach(dep brotli bzip2 cairo expat fontconfig freetype gcc-libs gettext-runtime glib2 graphite2
                 harfbuzz libgcc libiconv libpng libstdc++ libwinpthread pcre2 pixman winpthreads zlib)
@@ -114,6 +115,7 @@ if(BUILD_TESTING)
             ENVIRONMENT "APPDATA=${CMAKE_CURRENT_BINARY_DIR}/Testing")
     else()
         target_link_libraries(input-test PRIVATE window-focus)
+        add_test(NAME language COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tests/language.sh $<TARGET_FILE:dreamlight-remap>)
         find_program(XVFB_RUN xvfb-run)
         if(XVFB_RUN)
             add_test(NAME focus-x11 COMMAND ${CMAKE_COMMAND} -E env --unset=WAYLAND_DISPLAY

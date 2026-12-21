@@ -29,7 +29,8 @@ constexpr int kPanelX = 44, kPanelY = 164, kPanelW = kW - 2 * kPanelX, kPanelH =
 constexpr int kRowH = 36, kRows = 5, kListTop = 254, kListH = kRows * kRowH;
 constexpr int kBtn = 28, kButtonY = 450, kTestSeconds = 60;
 constexpr uint32_t kWhite = 0xFFFFFF;
-constexpr int kMenuX = 279, kMenuY = 414, kMenuW = 286, kItemH = 62;
+constexpr int kThemesX = 470, kThemesW = 120, kLanguageX = 170, kLanguageW = 120;
+constexpr int kMenuW = 286, kMenuX = kThemesX + kThemesW - kMenuW, kMenuY = 414, kItemH = 62;
 
 struct Palette {
     uint32_t ink, muted, line, gold, danger, accent, link;
@@ -39,59 +40,59 @@ constexpr Palette coveColors{0xFFF0CA, 0xB3D6DF, 0x477080, 0xEDBC69, 0xFF9D93, 0
 
 // --------------------------------------------------------------------------- noms des touches
 
-std::string friendlyName(int code)
+std::string friendlyName(int code, Translator tr)
 {
     switch (code) {
-    case KEY_LEFTSHIFT: return "Maj gauche";
-    case KEY_RIGHTSHIFT: return "Maj droite";
-    case KEY_LEFTCTRL: return "Ctrl gauche";
-    case KEY_RIGHTCTRL: return "Ctrl droite";
+    case KEY_LEFTSHIFT: return tr("Left Shift", "Maj gauche");
+    case KEY_RIGHTSHIFT: return tr("Right Shift", "Maj droite");
+    case KEY_LEFTCTRL: return tr("Left Ctrl", "Ctrl gauche");
+    case KEY_RIGHTCTRL: return tr("Right Ctrl", "Ctrl droite");
     case KEY_LEFTALT: return "Alt";
-    case KEY_RIGHTALT: return "Alt Gr";
+    case KEY_RIGHTALT: return tr("Right Alt", "Alt Gr");
     case KEY_LEFTMETA: return "Windows";
-    case KEY_RIGHTMETA: return "Windows droite";
-    case KEY_SPACE: return "Espace";
-    case KEY_ENTER: return "Entrée";
-    case KEY_KPENTER: return "Entrée (pavé num.)";
+    case KEY_RIGHTMETA: return tr("Right Windows", "Windows droite");
+    case KEY_SPACE: return tr("Space", "Espace");
+    case KEY_ENTER: return tr("Enter", "Entrée");
+    case KEY_KPENTER: return tr("Numpad Enter", "Entrée (pavé num.)");
     case KEY_TAB: return "Tab";
-    case KEY_ESC: return "Échap";
-    case KEY_BACKSPACE: return "Retour arrière";
-    case KEY_DELETE: return "Suppr";
-    case KEY_INSERT: return "Inser";
-    case KEY_HOME: return "Début";
-    case KEY_END: return "Fin";
-    case KEY_PAGEUP: return "Page préc.";
-    case KEY_PAGEDOWN: return "Page suiv.";
-    case KEY_UP: return "Flèche haut";
-    case KEY_DOWN: return "Flèche bas";
-    case KEY_LEFT: return "Flèche gauche";
-    case KEY_RIGHT: return "Flèche droite";
-    case KEY_CAPSLOCK: return "Verr. Maj";
-    case KEY_NUMLOCK: return "Verr. Num";
-    case KEY_SCROLLLOCK: return "Arrêt défil.";
-    case KEY_SYSRQ: return "Impr. écran";
+    case KEY_ESC: return tr("Esc", "Échap");
+    case KEY_BACKSPACE: return tr("Backspace", "Retour arrière");
+    case KEY_DELETE: return tr("Delete", "Suppr");
+    case KEY_INSERT: return tr("Insert", "Inser");
+    case KEY_HOME: return tr("Home", "Début");
+    case KEY_END: return tr("End", "Fin");
+    case KEY_PAGEUP: return tr("Page Up", "Page préc.");
+    case KEY_PAGEDOWN: return tr("Page Down", "Page suiv.");
+    case KEY_UP: return tr("Up Arrow", "Flèche haut");
+    case KEY_DOWN: return tr("Down Arrow", "Flèche bas");
+    case KEY_LEFT: return tr("Left Arrow", "Flèche gauche");
+    case KEY_RIGHT: return tr("Right Arrow", "Flèche droite");
+    case KEY_CAPSLOCK: return tr("Caps Lock", "Verr. Maj");
+    case KEY_NUMLOCK: return tr("Num Lock", "Verr. Num");
+    case KEY_SCROLLLOCK: return tr("Scroll Lock", "Arrêt défil.");
+    case KEY_SYSRQ: return tr("Print Screen", "Impr. écran");
     case KEY_PAUSE: return "Pause";
     case KEY_COMPOSE: return "Menu";
-    case KEY_KP0: return "0 (pavé num.)";
-    case KEY_KP1: return "1 (pavé num.)";
-    case KEY_KP2: return "2 (pavé num.)";
-    case KEY_KP3: return "3 (pavé num.)";
-    case KEY_KP4: return "4 (pavé num.)";
-    case KEY_KP5: return "5 (pavé num.)";
-    case KEY_KP6: return "6 (pavé num.)";
-    case KEY_KP7: return "7 (pavé num.)";
-    case KEY_KP8: return "8 (pavé num.)";
-    case KEY_KP9: return "9 (pavé num.)";
-    case KEY_KPDOT: return ". (pavé num.)";
-    case KEY_KPPLUS: return "+ (pavé num.)";
-    case KEY_KPMINUS: return "- (pavé num.)";
-    case KEY_KPASTERISK: return "* (pavé num.)";
-    case KEY_KPSLASH: return "/ (pavé num.)";
-    case BTN_LEFT: return "Clic gauche";
-    case BTN_RIGHT: return "Clic droit";
-    case BTN_MIDDLE: return "Clic molette";
-    case BTN_SIDE: return "Souris arrière";
-    case BTN_EXTRA: return "Souris avant";
+    case KEY_KP0: return tr("Numpad 0", "0 (pavé num.)");
+    case KEY_KP1: return tr("Numpad 1", "1 (pavé num.)");
+    case KEY_KP2: return tr("Numpad 2", "2 (pavé num.)");
+    case KEY_KP3: return tr("Numpad 3", "3 (pavé num.)");
+    case KEY_KP4: return tr("Numpad 4", "4 (pavé num.)");
+    case KEY_KP5: return tr("Numpad 5", "5 (pavé num.)");
+    case KEY_KP6: return tr("Numpad 6", "6 (pavé num.)");
+    case KEY_KP7: return tr("Numpad 7", "7 (pavé num.)");
+    case KEY_KP8: return tr("Numpad 8", "8 (pavé num.)");
+    case KEY_KP9: return tr("Numpad 9", "9 (pavé num.)");
+    case KEY_KPDOT: return tr("Numpad .", ". (pavé num.)");
+    case KEY_KPPLUS: return tr("Numpad +", "+ (pavé num.)");
+    case KEY_KPMINUS: return tr("Numpad -", "- (pavé num.)");
+    case KEY_KPASTERISK: return tr("Numpad *", "* (pavé num.)");
+    case KEY_KPSLASH: return tr("Numpad /", "/ (pavé num.)");
+    case BTN_LEFT: return tr("Left click", "Clic gauche");
+    case BTN_RIGHT: return tr("Right click", "Clic droit");
+    case BTN_MIDDLE: return tr("Middle click", "Clic molette");
+    case BTN_SIDE: return tr("Mouse back", "Souris arrière");
+    case BTN_EXTRA: return tr("Mouse forward", "Souris avant");
     default: break;
     }
     if (code >= KEY_F1 && code <= KEY_F10) return "F" + std::to_string(code - KEY_F1 + 1);
@@ -126,7 +127,8 @@ public:
         const bool headless = !opt_.screenshot.empty();
         if (!headless) {
             if (!win_.open(cv_.w, cv_.h, std::string(APP_NAME) + " " DREAMLIGHT_VERSION)) {
-                std::fprintf(stderr, "dreamlight-remap : impossible d'ouvrir la fenêtre\n");
+                std::fputs(tr("dreamlight-remap: could not open the window\n",
+                              "dreamlight-remap : impossible d'ouvrir la fenêtre\n"), stderr);
                 return 1;
             }
             win_.setDragArea(0, 0, kW - 2 * kBtn - 20, kPanelY); // l'en-tête sert de barre de titre
@@ -148,6 +150,7 @@ private:
     using Clock = std::chrono::steady_clock;
 
     GuiOptions opt_;
+    Translator tr;
     const std::string steamOption_ = steamOption();
     std::vector<Mapping> mappings_;
     Window win_;
@@ -183,11 +186,7 @@ private:
     std::thread worker_;
 #endif
     double testStart_ = 0;
-    struct Received {
-        std::string name;
-        double time;
-    };
-    std::vector<Received> received_;
+    std::vector<int> received_;
 
     double now() const { return std::chrono::duration<double>(Clock::now() - t0_).count(); }
 
@@ -223,7 +222,7 @@ private:
     {
         choosingTheme_ = false;
         applyTheme(theme);
-        if (!saveTheme(theme)) say("Le thème n’a pas pu être enregistré.", true);
+        if (!saveTheme(theme)) say(tr("Could not save your theme.", "Le thème n’a pas pu être enregistré."), true);
     }
 
     void openThemes()
@@ -232,18 +231,36 @@ private:
         highlighted_ = theme_;
     }
 
+    void switchLanguage()
+    {
+        tr.language = tr.language == Language::English ? Language::French : Language::English;
+        message_.clear();
+        pendingDelete_ = -1;
+        if (!saveLanguage(tr.language))
+            say(tr("Could not save your language preference.", "La langue n’a pas pu être enregistrée."), true);
+    }
+
+    void commandCopied()
+    {
+        say(tr("Command copied. Paste it into Launch Options in Steam.",
+               "Commande copiée. Colle-la dans les options de lancement Steam."));
+    }
+
     // ----------------------------------------------------------------- noms
 
-    std::string keyName(int code) const
+    std::string keyName(int code, const std::string &saved = {}) const
     {
-        std::string n = friendlyName(code);
+        // Les anciens profils contiennent des noms français. Traduire les touches
+        // spéciales par code, mais garder le caractère de la disposition d’origine.
+        std::string n = friendlyName(code, tr);
         if (!n.empty()) return n;
+        if (!saved.empty() && !saved.starts_with("Touche n°") && !saved.starts_with("Key #")) return saved;
         if (uint32_t cp = win_.keyChar(code, 0); cp > ' ') {
             if ((cp >= 'a' && cp <= 'z') || (cp >= 0xE0 && cp <= 0xFE && cp != 0xF7)) cp -= 0x20;
             appendUtf8(n, cp);
             return n;
         }
-        return "Touche n°" + std::to_string(code);
+        return tr("Key #", "Touche n°") + std::to_string(code);
     }
 
     // ----------------------------------------------------------------- écrans
@@ -261,12 +278,14 @@ private:
     void save()
     {
         if (!draft_.complete()) {
-            say("Choisis une touche de départ et celle que le jeu doit recevoir.", true);
+            say(tr("Choose an input and what the game should receive.",
+                   "Choisis une touche de départ et celle que le jeu doit recevoir."), true);
             return;
         }
         for (size_t i = 0; i < mappings_.size(); ++i)
             if (static_cast<int>(i) != editIndex_ && mappings_[i].from == draft_.from) {
-                say("« " + draft_.fromName + " » est déjà utilisée sur une autre ligne.", true);
+                say(tr("“", "« ") + keyName(draft_.from, draft_.fromName)
+                    + tr("” is already mapped.", " » est déjà utilisée sur une autre ligne."), true);
                 return;
             }
         while (!draft_.label.empty() && draft_.label.back() == ' ') draft_.label.pop_back();
@@ -278,7 +297,8 @@ private:
         }
         saveConfig(mappings_);
         screen_ = Screen::List;
-        say(draft_.fromName + " → " + (draft_.to == NOTHING ? std::string("rien") : draft_.toName) + " enregistré");
+        const auto target = draft_.to == NOTHING ? tr("Disabled", "Désactivée") : keyName(draft_.to, draft_.toName);
+        say(keyName(draft_.from, draft_.fromName) + " → " + target + tr(" saved", " enregistré"));
     }
 
     void removeRow(int i)
@@ -289,25 +309,27 @@ private:
         saveConfig(mappings_);
         scrollBy(0);
         pendingDelete_ = -1;
-        say("Touche « " + m.fromName + " » supprimée.");
+        say(tr("Removed the mapping for “", "Touche « ") + keyName(m.from, m.fromName) + tr("”.", " » supprimée."));
     }
 
     void startTest()
     {
         if (mappings_.empty()) {
-            say("Ajoute d'abord au moins une touche.", true);
+            say(tr("Add at least one mapping first.", "Ajoute d'abord au moins une touche."), true);
             return;
         }
 #ifndef _WIN32
         auto focus = WindowFocus::create();
         if (!focus) {
-            say("Impossible de vérifier la fenêtre active. Essai annulé.", true);
+            say(tr("Could not identify the active window. Test canceled.",
+                   "Impossible de vérifier la fenêtre active. Essai annulé."), true);
             return;
         }
 #endif
         auto r = std::make_unique<Remapper>(mappings_);
         if (!r->start()) {
-            say("Impossible d’activer le remappage du clavier ou de la souris.", true);
+            say(tr("Could not enable keyboard or mouse remapping.",
+                   "Impossible d’activer le remappage du clavier ou de la souris."), true);
             return;
         }
         remapper_ = std::move(r);
@@ -342,9 +364,9 @@ private:
     // ----------------------------------------------------------------- géométrie
 
     bool inPanel(int x, int y) const { return x >= 70 && x < kW - 70 && y >= 225 && y < 440; }
-    bool overThemes(int x, int y) const
+    bool overFooterButton(int x, int y, int left, int width) const
     {
-        return x >= 445 && x < 565 && y >= 564 && y < 596;
+        return x >= left && x < left + width && y >= 564 && y < 596;
     }
     int themeAt(int x, int y) const
     {
@@ -396,25 +418,27 @@ private:
         };
         switch (screen_) {
         case Screen::List:
-            row({make("Ajouter une touche", BAdd, 216, Button::Primary), make("Essayer", BTest, 140)});
-            buttons_.push_back({550, 178, 136, 34, "Guide Steam", BInfo, Button::Link});
+            row({make(tr("Add mapping", "Ajouter une touche"), BAdd, 216, Button::Primary),
+                 make(tr("Test", "Essayer"), BTest, 140)});
+            buttons_.push_back({550, 178, 136, 34, tr("Steam guide", "Guide Steam"), BInfo, Button::Link});
             break;
         case Screen::Info:
-            row({make("Copier la commande", BCopy, 232, Button::Primary), make("Retour", BCloseInfo, 116)});
+            row({make(tr("Copy command", "Copier la commande"), BCopy, 232, Button::Primary),
+                 make(tr("Back", "Retour"), BCloseInfo, 116)});
             break;
         case Screen::Edit: {
-            std::vector<Button> actions{make("Annuler", BCancel, 120)};
-            if (editIndex_ >= 0) actions.push_back(make("Supprimer", BDelete, 134, Button::Danger));
-            actions.push_back(make("Enregistrer", BSave, 164, Button::Primary));
+            std::vector<Button> actions{make(tr("Cancel", "Annuler"), BCancel, 120)};
+            if (editIndex_ >= 0) actions.push_back(make(tr("Delete", "Supprimer"), BDelete, 134, Button::Danger));
+            actions.push_back(make(tr("Save", "Enregistrer"), BSave, 164, Button::Primary));
             row(actions);
             buttons_.push_back({268, 246, 400, 42, "", BLabel});
             buttons_.push_back({268, 311, 400, 42, "", BFrom});
             buttons_.push_back({268, 376, 269, 42, "", BTo});
-            buttons_.push_back({548, 376, 120, 42, "Désactiver", BDisable, Button::Danger});
+            buttons_.push_back({548, 376, 120, 42, tr("Disable", "Désactiver"), BDisable, Button::Danger});
             break;
         }
-        case Screen::Capture: row({make("Annuler", BCaptureCancel, 128)}); break;
-        case Screen::Test: row({make("Arrêter l’essai", BStopTest, 174, Button::Primary)}); break;
+        case Screen::Capture: row({make(tr("Cancel", "Annuler"), BCaptureCancel, 128)}); break;
+        case Screen::Test: row({make(tr("Stop test", "Arrêter l’essai"), BStopTest, 174, Button::Primary)}); break;
         }
     }
 
@@ -439,17 +463,21 @@ private:
             if (button == BTN_LEFT && item >= 0) chooseTheme(item == 0 ? Theme::Valley : Theme::Cove);
             return;
         }
-        if (button == BTN_LEFT && overThemes(x, y)) {
+        if (button == BTN_LEFT && overFooterButton(x, y, kThemesX, kThemesW)) {
             openThemes();
+            return;
+        }
+        if (button == BTN_LEFT && overFooterButton(x, y, kLanguageX, kLanguageW)) {
+            switchLanguage();
             return;
         }
         // Capture : n'importe quel bouton de la souris, dans le panneau.
         if (screen_ == Screen::Capture && inPanel(x, y)) {
-            captured(button, friendlyName(button));
+            captured(button);
             return;
         }
         if (screen_ == Screen::Test && inPanel(x, y)) {
-            received(friendlyName(button));
+            received(button);
             return;
         }
         if (button != BTN_LEFT) return;
@@ -468,9 +496,9 @@ private:
             case BTest: startTest(); break;
             case BCopy:
                 if (!steamOption_.empty() && win_.setClipboard(steamOption_))
-                    say("Commande copiée. Colle-la dans les options de lancement Steam.");
+                    commandCopied();
                 else
-                    say("Impossible de copier la commande. Réessaie.", true);
+                    say(tr("Could not copy the command. Try again.", "Impossible de copier la commande. Réessaie."), true);
                 break;
             case BCancel:
                 screen_ = Screen::List;
@@ -506,7 +534,8 @@ private:
                 } else {
                     pendingDelete_ = r;
                     pendingTime_ = t;
-                    say("Clique encore sur la corbeille pour supprimer cette touche.");
+                    say(tr("Click the trash icon again to delete this mapping.",
+                           "Clique encore sur la corbeille pour supprimer cette touche."));
                 }
                 return;
             }
@@ -514,8 +543,9 @@ private:
         }
     }
 
-    void captured(int code, const std::string &name)
+    void captured(int code)
     {
+        const auto name = keyName(code);
         if (captureFrom_) {
             draft_.from = code;
             draft_.fromName = name;
@@ -526,9 +556,9 @@ private:
         screen_ = Screen::Edit;
     }
 
-    void received(const std::string &name)
+    void received(int code)
     {
-        received_.insert(received_.begin(), {name, now()});
+        received_.insert(received_.begin(), code);
         if (received_.size() > 6) received_.pop_back();
     }
 
@@ -543,10 +573,10 @@ private:
         }
         switch (screen_) {
         case Screen::Capture:
-            captured(code, keyName(code));
+            captured(code);
             break;
         case Screen::Test:
-            received(keyName(code));
+            received(code);
             break;
         case Screen::Edit:
             if (code == KEY_ESC) {
@@ -569,6 +599,7 @@ private:
             break;
         case Screen::List:
             if (code == KEY_F2) openThemes();
+            if (code == KEY_F3) switchLanguage();
             if (code == KEY_UP) scrollBy(-1);
             if (code == KEY_DOWN) scrollBy(1);
             break;
@@ -609,7 +640,7 @@ private:
                 choosingTheme_ = false;
                 if (screen_ == Screen::Test) {
                     stopTest();
-                    say("Essai arrêté au changement de fenêtre.");
+                    say(tr("Test stopped because you switched windows.", "Essai arrêté au changement de fenêtre."));
                     layoutButtons();
                 }
                 break;
@@ -618,7 +649,7 @@ private:
         const double t = now();
         if (remapper_ && t - testStart_ >= kTestSeconds) {
             stopTest();
-            say("Essai terminé (une minute maximum).");
+            say(tr("Test finished after one minute.", "Essai terminé (une minute maximum)."));
         }
         if (t - lastFrame_ >= 1.0 / 40.0) {
             lastFrame_ = t;
@@ -631,7 +662,10 @@ private:
 
     int screenshot()
     {
-        if (opt_.screen == "edit" || opt_.screen == "capture") {
+        if (opt_.screen == "new") {
+            openEdit(-1);
+            if (!mappings_.empty()) draft_ = mappings_.front();
+        } else if (opt_.screen == "edit" || opt_.screen == "capture") {
             openEdit(mappings_.empty() ? -1 : 0);
             if (opt_.screen == "capture") screen_ = Screen::Capture;
         } else if (opt_.screen == "info") {
@@ -639,12 +673,12 @@ private:
         } else if (opt_.screen == "test") {
             screen_ = Screen::Test;
             testStart_ = -18;
-            received_ = {{"A", -0.1}, {"Clic droit", -1}, {"E", -2}};
+            received_ = {KEY_SPACE, BTN_RIGHT, KEY_F1};
         } else if (opt_.screen == "themes") {
             openThemes();
         } else if (opt_.screen == "copy") {
             screen_ = Screen::Info;
-            say("Commande copiée. Colle-la dans les options de lancement Steam.");
+            commandCopied();
         }
         const double t0 = std::getenv("DREAMLIGHT_T") ? std::atof(std::getenv("DREAMLIGHT_T")) : 1.5;
         layoutButtons();
@@ -758,25 +792,27 @@ private:
         const int total = static_cast<int>(mappings_.size());
         if (!total) {
             drawMagicKey(kW / 2, 290, t);
-            cv_.text(kW / 2, 359, "Aucune touche configurée", 24, palette_.ink, Serif, Center);
-            cv_.text(kW / 2, 392, "Ajoute une touche ou un bouton de souris pour commencer.", 15, palette_.muted, Regular, Center);
+            cv_.text(kW / 2, 359, tr("No mappings yet", "Aucune touche configurée"), 24, palette_.ink, Serif, Center);
+            cv_.text(kW / 2, 392, tr("Add a key or mouse button to get started.",
+                                     "Ajoute une touche ou un bouton de souris pour commencer."),
+                     15, palette_.muted, Regular, Center);
             return;
         }
         const int hover = choosingTheme_ ? -1 : rowAt(mouseX_, mouseY_);
-        cv_.text(158, 238, "Ma touche", 13, palette_.muted, Bold, Center);
-        cv_.text(360, 238, "Dans le jeu", 13, palette_.muted, Bold, Center);
+        cv_.text(158, 238, tr("My input", "Ma touche"), 13, palette_.muted, Bold, Center);
+        cv_.text(360, 238, tr("In game", "Dans le jeu"), 13, palette_.muted, Bold, Center);
         cv_.text(470, 238, "Action", 13, palette_.muted, Bold);
         for (int r = 0; r < kRows && first_ + r < total; ++r) {
             const int i = first_ + r;
             const Mapping &m = mappings_[i];
             const int y = kListTop + r * kRowH, cy = y + kRowH / 2;
             if (i == hover) cv_.box(69, y, kW - 138, kRowH, 10, palette_.accent, 0.07);
-            keyBox(78, y + 3, 160, 28, m.fromName, false, i == hover);
+            keyBox(78, y + 3, 160, 28, keyName(m.from, m.fromName), false, i == hover);
             cv_.line(250, cy, 267, cy, palette_.accent, 1.6);
             cv_.line(262, cy - 5, 267, cy, palette_.accent, 1.6);
             cv_.line(262, cy + 5, 267, cy, palette_.accent, 1.6);
             const bool off = m.to == NOTHING;
-            keyBox(280, y + 3, 160, 28, off ? "Désactivée" : m.toName, off, i == hover);
+            keyBox(280, y + 3, 160, 28, off ? tr("Disabled", "Désactivée") : keyName(m.to, m.toName), off, i == hover);
             cv_.text(470, cy, m.label.empty() ? "—" : m.label, 14, palette_.ink, Regular, Left, 172);
             const bool armed = pendingDelete_ == i && t - pendingTime_ < 3.0;
             const int x = 665;
@@ -805,12 +841,12 @@ private:
             const int cy = b.y + b.h / 2;
             if (b.id == BLabel) {
                 cv_.text(92, cy - 7, "Action", 15, palette_.ink, Bold);
-                cv_.text(92, cy + 12, "Facultatif", 13, palette_.muted);
+                cv_.text(92, cy + 12, tr("Optional", "Facultatif"), 13, palette_.muted);
                 cv_.box(b.x, b.y, b.w, b.h, 10, atSea() ? 0x091C2E : kWhite);
                 cv_.outline(b.x, b.y, b.w, b.h, 10, palette_.accent, 0.48);
                 const bool empty = draft_.label.empty();
-                const double tw = cv_.text(b.x + 14, cy, empty ? "Ex. Courir, interagir…" : draft_.label, 15,
-                                           empty ? palette_.muted : palette_.ink, Regular, Left, b.w - 30);
+                const double tw = cv_.text(b.x + 14, cy, empty ? tr("e.g. Run, Interact…", "Ex. Courir, interagir…") : draft_.label,
+                                           15, empty ? palette_.muted : palette_.ink, Regular, Left, b.w - 30);
                 if (std::fmod(t - editStart_, 1.) < 0.55) {
                     const double x = b.x + 13 + (empty ? 0 : tw + 3);
                     cv_.line(x, cy - 9, x, cy + 9, palette_.accent, 1.5);
@@ -818,8 +854,11 @@ private:
             } else {
                 const bool from = b.id == BFrom, off = !from && draft_.to == NOTHING;
                 const int code = from ? draft_.from : draft_.to;
-                cv_.text(92, cy, from ? "J’appuie sur" : "Le jeu reçoit", 15, palette_.ink, Bold);
-                const std::string name = code < 0 ? "Choisir une touche" : off ? "Aucune touche" : from ? draft_.fromName : draft_.toName;
+                const auto prompt = from ? tr("I press", "J’appuie sur") : tr("Game receives", "Le jeu reçoit");
+                cv_.text(92, cy, prompt, 15, palette_.ink, Bold);
+                const std::string name = code < 0 ? tr("Choose a key", "Choisir une touche")
+                                       : off ? tr("No input", "Aucune touche")
+                                             : keyName(code, from ? draft_.fromName : draft_.toName);
                 keyBox(b.x, b.y, b.w, b.h, name, off, hover);
             }
         }
@@ -832,30 +871,34 @@ private:
         cv_.outline(76, 238, kW - 152, 189, 16, palette_.accent, 0.52, 1.5);
         cairo_set_dash(cv_.cr, nullptr, 0, 0);
         drawMagicKey(kW / 2, 292, t);
-        cv_.text(kW / 2, 359, "Appuie sur une touche", 26, palette_.ink, Serif, Center);
-        cv_.text(kW / 2, 391, "ou clique dans ce cadre avec un bouton de la souris.", 15, palette_.muted, Regular, Center);
+        cv_.text(kW / 2, 359, tr("Press a key", "Appuie sur une touche"), 26, palette_.ink, Serif, Center);
+        cv_.text(kW / 2, 391, tr("or press a mouse button inside this box.",
+                                 "ou clique dans ce cadre avec un bouton de la souris."),
+                 15, palette_.muted, Regular, Center);
     }
 
     void drawTest(double t)
     {
         const double left = std::max(0., kTestSeconds - (t - testStart_));
-        cv_.text(86, 245, "Appuie sur une touche ou clique dans ce cadre.", 15, palette_.muted);
+        cv_.text(86, 245, tr("Press a key or click inside this box.",
+                             "Appuie sur une touche ou clique dans ce cadre."), 15, palette_.muted);
         cv_.text(674, 245, std::to_string(int(std::ceil(left))) + " s", 15, palette_.accent, Bold, Right);
         cv_.box(86, 263, 588, 4, 2, palette_.line, 0.6);
         cv_.box(86, 263, 588 * left / kTestSeconds, 4, 2, palette_.accent);
         if (received_.empty()) {
-            cv_.text(kW / 2, 344, "Le jeu recevra…", 24, palette_.muted, Italic, Center);
+            cv_.text(kW / 2, 344, tr("The game will receive…", "Le jeu recevra…"), 24, palette_.muted, Italic, Center);
             return;
         }
-        cv_.text(kW / 2, 296, "Le jeu reçoit", 16, palette_.ink, Bold, Center);
-        keyBox(264, 315, 232, 46, received_.front().name, false, true);
+        cv_.text(kW / 2, 296, tr("Game receives", "Le jeu reçoit"), 16, palette_.ink, Bold, Center);
+        keyBox(264, 315, 232, 46, keyName(received_.front()), false, true);
         if (received_.size() > 1) {
             std::string history;
             for (size_t i = 1; i < received_.size(); ++i) {
                 if (i != 1) history += "   ·   ";
-                history += received_[i].name;
+                history += keyName(received_[i]);
             }
-            cv_.text(kW / 2, 399, "Précédemment   " + history, 14, palette_.muted, Regular, Center, 570);
+            cv_.text(kW / 2, 399, tr("Previous inputs   ", "Précédemment   ") + history,
+                     14, palette_.muted, Regular, Center, 570);
         }
     }
 
@@ -866,9 +909,10 @@ private:
             cv_.text(101, y, std::to_string(n), 13, palette_.accent, Bold, Center);
             cv_.text(130, y, s, 15, palette_.ink);
         };
-        step(1, 255, "Dans Steam, fais un clic droit sur Disney Dreamlight Valley.");
-        step(2, 298, "Ouvre Propriétés puis Général.");
-        step(3, 341, "Colle cette commande dans les options de lancement.");
+        step(1, 255, tr("In your Steam library, right-click Disney Dreamlight Valley.",
+                        "Dans Steam, fais un clic droit sur Disney Dreamlight Valley."));
+        step(2, 298, tr("Open Properties, then General.", "Ouvre Propriétés puis Général."));
+        step(3, 341, tr("Paste this command into Launch Options.", "Colle cette commande dans les options de lancement."));
         cv_.box(124, 376, 512, 46, 11, atSea() ? 0x081C2C : 0xEFE8FF);
         cv_.outline(124, 376, 512, 46, 11, palette_.line);
         cv_.font(16, Bold);
@@ -932,11 +976,15 @@ private:
         const int cy = 195;
         std::string heading;
         switch (screen_) {
-        case Screen::List: heading = "Mes touches"; break;
-        case Screen::Edit: heading = editIndex_ < 0 ? "Nouvelle touche" : "Modifier la touche"; break;
-        case Screen::Capture: heading = captureFrom_ ? "Ma touche" : "Touche reçue par le jeu"; break;
-        case Screen::Test: heading = "Essai en cours"; break;
-        case Screen::Info: heading = "Configurer Steam"; break;
+        case Screen::List: heading = tr("My mappings", "Mes touches"); break;
+        case Screen::Edit:
+            heading = editIndex_ < 0 ? tr("New mapping", "Nouvelle touche") : tr("Edit mapping", "Modifier la touche");
+            break;
+        case Screen::Capture:
+            heading = captureFrom_ ? tr("My input", "Ma touche") : tr("In-game input", "Touche reçue par le jeu");
+            break;
+        case Screen::Test: heading = tr("Testing mappings", "Essai en cours"); break;
+        case Screen::Info: heading = tr("Set up Steam", "Configurer Steam"); break;
         }
         if (atSea()) {
             cv_.text(112, cy, heading, 25, palette_.ink, Serif);
@@ -955,28 +1003,56 @@ private:
     {
         std::string hint;
         switch (screen_) {
-        case Screen::List: hint = "Les touches changent uniquement quand le jeu est au premier plan."; break;
-        case Screen::Edit: hint = "Entrée pour enregistrer     ·     Échap pour annuler"; break;
-        case Screen::Capture: hint = "Clic gauche, droit, central ou boutons latéraux"; break;
-        case Screen::Test: hint = "L’essai s’arrête si tu changes de fenêtre."; break;
-        case Screen::Info: hint = "Au prochain lancement, le remappage suivra la fenêtre du jeu."; break;
+        case Screen::List:
+            hint = tr("Your mappings only apply while the game is in focus.",
+                      "Les touches changent uniquement quand le jeu est au premier plan.");
+            break;
+        case Screen::Edit:
+            hint = tr("Enter to save     ·     Esc to cancel",
+                      "Entrée pour enregistrer     ·     Échap pour annuler");
+            break;
+        case Screen::Capture:
+            hint = tr("Left, right, middle or side mouse buttons",
+                      "Clic gauche, droit, central ou boutons latéraux");
+            break;
+        case Screen::Test:
+            hint = tr("The test stops when you switch windows.",
+                      "L’essai s’arrête si tu changes de fenêtre.");
+            break;
+        case Screen::Info:
+            hint = tr("Your mappings will take effect the next time you launch the game.",
+                      "Au prochain lancement, le remappage suivra la fenêtre du jeu.");
+            break;
         }
         const bool message = !message_.empty() && t - msgTime_ < 5.;
         cv_.text(kW / 2, 517, message ? message_ : hint, 13, message ? (msgError_ ? palette_.danger : palette_.accent) : palette_.muted,
                  message ? Bold : Regular, Center, kPanelW - 52);
 
-        cv_.text(304, 581, "Antidote1911 [MORE] pour Cancrelette", 15, 0x102549, Italic, Center);
-        cv_.text(304, 580, "Antidote1911 [MORE] pour Cancrelette", 15, 0xFFF3DC, Italic, Center);
-        const bool hover = choosingTheme_ || overThemes(mouseX_, mouseY_);
+        auto credit = [&](int y, const char *line) {
+            cv_.text(kW / 2, y + 1, line, 15, 0x102549, Italic, Center);
+            cv_.text(kW / 2, y, line, 15, 0xFFF3DC, Italic, Center);
+        };
+        credit(572, "Antidote1911 [MORE]");
+        credit(590, tr("for Cancrelette", "pour Cancrelette"));
         const auto rim = atSea() ? palette_.gold : 0xBDEFF3;
-        cv_.box(445, 564, 120, 32, 16, atSea() ? 0x062735 : 0x142053, hover ? 0.96 : 0.80);
-        cv_.outline(445, 564, 120, 32, 16, rim, hover ? 1 : 0.7);
-        cv_.star(462, 581, 8, 0xFFDF85);
-        cv_.star(469, 575, 4, rim);
-        cv_.text(506, 580, "Thèmes", 13, kWhite, Bold, Center);
+        auto pill = [&](int x, int w, bool active) {
+            const bool hover = active || (!choosingTheme_ && overFooterButton(mouseX_, mouseY_, x, w));
+            cv_.box(x, 564, w, 32, 16, atSea() ? 0x062735 : 0x142053, hover ? 0.96 : 0.80);
+            cv_.outline(x, 564, w, 32, 16, rim, hover ? 1 : 0.7);
+        };
+        pill(kThemesX, kThemesW, choosingTheme_);
+        cv_.star(kThemesX + 17, 581, 8, 0xFFDF85);
+        cv_.star(kThemesX + 24, 575, 4, rim);
+        cv_.text(kThemesX + 61, 580, tr("Themes", "Thèmes"), 13, kWhite, Bold, Center);
         const int d = choosingTheme_ ? -1 : 1;
-        cv_.line(541, 580 + 2 * d, 546, 580 - 2 * d, rim, 1.7);
-        cv_.line(546, 580 - 2 * d, 551, 580 + 2 * d, rim, 1.7);
+        cv_.line(kThemesX + 96, 580 + 2 * d, kThemesX + 101, 580 - 2 * d, rim, 1.7);
+        cv_.line(kThemesX + 101, 580 - 2 * d, kThemesX + 106, 580 + 2 * d, rim, 1.7);
+
+        pill(kLanguageX, kLanguageW, false);
+        cv_.outline(kLanguageX + 18, 572, 16, 16, 8, rim, 1, 1.3);
+        cv_.outline(kLanguageX + 23, 572, 6, 16, 3, rim, 1, 1.2);
+        cv_.line(kLanguageX + 18, 580, kLanguageX + 34, 580, rim, 1.2);
+        cv_.text(kLanguageX + 71, 580, tr("Français", "English"), 13, kWhite, Bold, Center);
     }
 
     void drawThemeMenu()
@@ -999,7 +1075,7 @@ private:
             cairo_paint(cv_.cr);
             cairo_restore(cv_.cr);
             cv_.outline(x + 16, cy - 22, 76, 44, 8, 0xFFEECE, 0.7);
-            cv_.text(x + 104, cy, i == 0 ? "Vallée enchantée" : "Baie des fées", 15,
+            cv_.text(x + 104, cy, i == 0 ? tr("Enchanted Valley", "Vallée enchantée") : tr("Fairy Cove", "Baie des fées"), 15,
                      hot ? 0xFFF1B6 : kWhite, Bold, Left, w - 146);
             if (theme_ == option) {
                 cv_.line(x + w - 34, cy, x + w - 29, cy + 5, 0x79F6D0, 2.4);

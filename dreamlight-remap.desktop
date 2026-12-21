@@ -1,7 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Dreamlight Remap
-Comment=Choisir les touches de Disney Dreamlight Valley
+Comment=Customize the controls for Disney Dreamlight Valley
+Comment[fr]=Choisir les touches de Disney Dreamlight Valley
 Exec=dreamlight-remap
 Icon=dreamlight-remap
 Terminal=false

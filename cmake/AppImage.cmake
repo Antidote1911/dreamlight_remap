@@ -21,6 +21,8 @@ file(CHMOD "${tools}/linuxdeploy" PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECU
 file(REMOVE_RECURSE "${appdir}")
 file(COPY "${source}/LICENSE" "${source}/LICENSES" "${source}/appimage/runtime.LICENSE"
           "${source}/README.md" "${source}/README.fr.md" DESTINATION "${appdir}/usr/share/doc/dreamlight-remap")
+file(COPY "${source}/docs/images" DESTINATION "${appdir}/usr/share/doc/dreamlight-remap/docs"
+     FILES_MATCHING PATTERN "mappings*.webp")
 file(COPY "${source}/data/" DESTINATION "${appdir}/usr/share/dreamlight-remap")
 # linuxdeploy exclut ces bibliothèques par défaut. Même sur un bureau X11 seul,
 # le chargeur a besoin des deux fichiers, avec leur nom de version exact.

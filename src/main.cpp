@@ -26,13 +26,16 @@ static void forwardSignal(int sig)
 
 static int runGame(int argc, char **argv)
 {
+    const Translator tr;
     if (argc < 1) {
-        std::fprintf(stderr, "usage : dreamlight-remap run <commande du jeu>\n");
+        std::fputs(tr("Usage: dreamlight-remap run <game command>\n",
+                      "Usage : dreamlight-remap run <commande du jeu>\n"), stderr);
         return 2;
     }
     const std::vector<Mapping> mappings = loadConfig();
 
-    logLine("lancement du jeu (" + std::to_string(mappings.size()) + " touche(s) configurée(s))");
+    logLine(tr("Launching game, mappings configured: ", "Lancement du jeu, touches configurées : ")
+            + std::to_string(mappings.size()));
 
     pid_t pid = fork();
     if (pid < 0) {
@@ -41,7 +44,8 @@ static int runGame(int argc, char **argv)
     }
     if (pid == 0) {
         execvp(argv[0], argv);
-        std::fprintf(stderr, "dreamlight-remap : impossible de lancer %s : %s\n", argv[0], std::strerror(errno));
+        std::fprintf(stderr, tr("dreamlight-remap: could not launch %s: %s\n",
+                                "dreamlight-remap : impossible de lancer %s : %s\n"), argv[0], std::strerror(errno));
         _exit(127);
     }
     g_child = pid;
@@ -69,7 +73,7 @@ static int runGame(int argc, char **argv)
         if (waitpid(pid, &status, 0) == pid || errno != EINTR)
             exited = true;
     }
-    logLine("jeu fermé, clavier et souris rendus à la normale");
+    logLine(tr("Game closed, keyboard and mouse restored", "Jeu fermé, clavier et souris rendus à la normale"));
 
     if (WIFEXITED(status))
         return WEXITSTATUS(status);
@@ -89,7 +93,9 @@ int main(int argc, char **argv)
     const char *name = std::strrchr(argv[0], '/');
     if (std::strcmp(name ? name + 1 : argv[0], "remap-jeu") == 0) {
         if (argc < 2 || std::strcmp(argv[1], "Dreamlight") != 0) {
-            std::fprintf(stderr, "usage : remap-jeu \"Dreamlight\" <commande du jeu>\n");
+            const Translator tr;
+            std::fputs(tr("Usage: remap-jeu \"Dreamlight\" <game command>\n",
+                          "Usage : remap-jeu \"Dreamlight\" <commande du jeu>\n"), stderr);
             return 2;
         }
         return runGame(argc - 2, argv + 2);

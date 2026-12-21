@@ -135,6 +135,7 @@ int Remapper::createVirtual(int devFd, const std::string &name)
 
 bool Remapper::start()
 {
+    const Translator tr;
     for (const std::string &path : eventDevices()) {
         int dev = ::open(path.c_str(), O_RDONLY | O_NONBLOCK | O_CLOEXEC);
         if (dev < 0)
@@ -160,23 +161,25 @@ bool Remapper::start()
 
         int ui = createVirtual(dev, name);
         if (ui < 0) {
-            logLine("impossible de créer le périphérique virtuel pour " + name + " (" + path + ") : " + err());
+            logLine(tr("Could not create a virtual device for ", "Impossible de créer le périphérique virtuel pour ")
+                    + name + " (" + path + ") " + err());
             ::close(dev);
             continue;
         }
         usleep(50000);  // laisse le temps au système de voir le nouveau périphérique
         if (ioctl(dev, EVIOCGRAB, 1) < 0) {
-            logLine("impossible de capturer " + name + " (" + path + ") : " + err());
+            logLine(tr("Could not grab ", "Impossible de capturer ") + name + " (" + path + ") " + err());
             ioctl(ui, UI_DEV_DESTROY);
             ::close(ui);
             ::close(dev);
             continue;
         }
-        logLine("remappage actif sur : " + name + " (" + path + ")");
+        logLine(tr("Remapping enabled on ", "Remappage actif sur ") + name + " (" + path + ")");
         m_pairs.push_back({dev, ui, name, {}});
     }
     if (m_pairs.empty())
-        logLine("aucun périphérique remappé (droits manquants ou aucune touche configurée)");
+        logLine(tr("No devices remapped (missing permissions or no mappings configured)",
+                   "Aucun périphérique remappé (droits manquants ou aucune touche configurée)"));
     return !m_pairs.empty();
 }
 
@@ -217,7 +220,8 @@ void Remapper::loop(const std::function<bool()> &shouldContinue, const std::func
         if (Clock::now() >= nextCheck) refreshFocus();
         for (size_t i = 0; i < fds.size();) {
             if (fds[i].revents & (POLLERR | POLLHUP | POLLNVAL)) {
-                logLine("périphérique perdu : " + owners[i]->name);
+                const Translator tr;
+                logLine(tr("Device disconnected: ", "Périphérique perdu : ") + owners[i]->name);
                 fds.erase(fds.begin() + i);
                 owners.erase(owners.begin() + i);
                 continue;

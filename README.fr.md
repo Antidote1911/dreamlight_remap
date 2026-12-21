@@ -11,7 +11,7 @@ Personnalise les touches du clavier et les boutons de la souris dans **Disney Dr
 
 | Vallée enchantée | Baie des fées |
 |:---:|:---:|
-| [![Le château et cinq exemples de réglages, dont un bouton de souris associé à E](docs/vallee.png)](docs/vallee.png) | [![La baie au clair de lune avec son galion, ses fées et sa boussole](docs/baie.png)](docs/baie.png) |
+| [![Cinq exemples de réglages dans la Vallée enchantée, dont un bouton de souris associé à E](docs/images/fr/mappings.webp)](docs/images/fr/mappings.webp) | [![Les mêmes réglages dans la Baie des fées avec son galion au clair de lune](docs/images/fr/mappings-night.webp)](docs/images/fr/mappings-night.webp) |
 
 ## Télécharger Dreamlight Remap
 
@@ -49,8 +49,10 @@ Redémarre pour charger le module et appliquer les droits. Tu peux ensuite suppr
 
 ## Configurer le jeu
 
-1. Ouvre **Dreamlight Remap** et clique sur **Ajouter une touche**. Tu peux donner un nom à l’action.
-2. Clique sur **J’appuie sur** et appuie sur la touche ou le bouton de souris que tu veux utiliser. Dans **Le jeu reçoit**, choisis la touche à envoyer. **Désactiver** permet de bloquer cette touche dans le jeu.
+Dreamlight Remap s’ouvre **en anglais par défaut**. Clique sur **Français** en bas de la fenêtre pour passer en français. Clique sur **English** pour revenir à l’anglais. Tu peux aussi appuyer sur **F3** depuis l’écran principal. L’application mémorise ton choix et conserve tes touches et tes noms d’actions.
+
+1. Clique sur **Ajouter une touche**. Tu peux donner un nom à l’action, par exemple **Interagir**.
+2. Clique sur **Choisir une touche** à côté de **J’appuie sur**, puis appuie sur une touche ou clique dans le cadre avec un bouton de souris. À côté de **Le jeu reçoit**, choisis la touche à envoyer, par exemple **E**. **Désactiver** permet de bloquer cette entrée dans le jeu.
 3. Clique sur **Enregistrer**, puis sur **Essayer** pour vérifier tes réglages dans la fenêtre. L’essai s’arrête quand tu changes de fenêtre ou au bout d’une minute.
 4. Ouvre **Guide Steam** et clique sur **Copier la commande**. Dans la bibliothèque Steam, fais un clic droit sur le jeu, ouvre **Propriétés → Général → Options de lancement** et colle la commande copiée.
 
@@ -68,7 +70,7 @@ Lance le jeu depuis Steam. Tu peux fermer la fenêtre de réglage. Si tu modifie
 
 Clique sur **Thèmes** ou appuie sur **F2** dans l’écran principal. **Vallée enchantée** te ramène au château avec les chats et les papillons. **Baie des fées** t’emmène à bord d’un galion au clair de lune. Tu peux aussi choisir avec les flèches, valider avec Entrée ou annuler avec Échap.
 
-Les touches sont enregistrées dans `config.json` et le thème dans `theme`. Ces fichiers se trouvent dans `%APPDATA%\dreamlight-remap` sous Windows et dans `~/.config/dreamlight-remap` sous Linux (ou `$XDG_CONFIG_HOME/dreamlight-remap`).
+L’application enregistre les touches dans `config.json`, le thème dans `theme` et la langue dans `language` (`en` ou `fr`). Ces fichiers se trouvent dans `%APPDATA%\dreamlight-remap` sous Windows et dans `~/.config/dreamlight-remap` sous Linux (ou `$XDG_CONFIG_HOME/dreamlight-remap`).
 
 ## Dépannage
 
@@ -113,6 +115,8 @@ ctest --test-dir build --output-on-failure
 Sous Windows, `cmake --build build --target setup` crée l’installeur `build/setup.exe` et la version portable dans `build/portable/`.
 
 Sous Linux x86-64, `cmake --build build --target appimage` produit `build/dreamlight-remap-x86_64.AppImage`. La première compilation de cette cible télécharge et vérifie linuxdeploy et le runtime AppImage. La CI teste aussi le guide Steam et le lancement sans FUSE.
+
+Pour actualiser les captures des README et du site, exécute `tools/screenshots.sh build/dreamlight-remap` sous Linux avec ImageMagick 7. Le script utilise un profil temporaire pour les deux langues et les deux thèmes.
 
 ## Licence
 

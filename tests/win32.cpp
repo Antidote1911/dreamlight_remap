@@ -59,6 +59,9 @@ int testWindows()
     CHECK(fs::create_directory(temp));
     CHECK(_wputenv_s(L"APPDATA", temp.c_str()) == 0);
     CHECK(_wputenv_s(L"DREAMLIGHT_REMAP_CONFIG", L"") == 0);
+    CHECK(loadLanguage() == Language::English);
+    CHECK(saveLanguage(Language::French) && loadLanguage() == Language::French);
+    CHECK(saveLanguage(Language::English) && loadLanguage() == Language::English);
     CHECK(saveTheme(Theme::Cove) && loadTheme() == Theme::Cove);
     CHECK(saveTheme(Theme::Valley) && loadTheme() == Theme::Valley);
     saveConfig({{"Pêcher", BTN_SIDE, "Souris arrière", KEY_E, "E"}});

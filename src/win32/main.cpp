@@ -10,8 +10,10 @@ namespace {
 
 int runGame(int argc, wchar_t **argv)
 {
+    const Translator tr;
     if (!argc) {
-        MessageBoxW(nullptr, L"Commande attendue : dreamlight-remap.exe run <jeu>", L"Dreamlight Remap", MB_ICONERROR);
+        MessageBoxW(nullptr, tr(L"Usage: dreamlight-remap.exe run <game>",
+                                L"Commande attendue : dreamlight-remap.exe run <jeu>"), L"Dreamlight Remap", MB_ICONERROR);
         return 2;
     }
     auto command = win32::commandLine(argc, argv);
@@ -20,9 +22,11 @@ int runGame(int argc, wchar_t **argv)
     PROCESS_INFORMATION process{};
     if (!CreateProcessW(argv[0], command.data(), nullptr, nullptr, FALSE, 0, nullptr, nullptr, &startup, &process)) {
         const DWORD error = GetLastError();
-        logLine("échec du lancement du jeu (erreur Windows " + std::to_string(error) + ")");
-        MessageBoxW(nullptr, (L"Impossible de lancer le jeu. Erreur Windows " + std::to_wstring(error)).c_str(),
-                    L"Dreamlight Remap", MB_ICONERROR);
+        logLine(tr("Could not launch the game. Windows error ", "Impossible de lancer le jeu. Erreur Windows ")
+                + std::to_string(error));
+        const auto message = tr(L"Could not launch the game. Windows error ", L"Impossible de lancer le jeu. Erreur Windows ")
+                             + std::to_wstring(error);
+        MessageBoxW(nullptr, message.c_str(), L"Dreamlight Remap", MB_ICONERROR);
         return 1;
     }
     CloseHandle(process.hThread);
@@ -36,7 +40,7 @@ int runGame(int argc, wchar_t **argv)
     if (game && !mappings.empty()) {
         Remapper remapper(mappings);
         if (remapper.start(process.dwProcessId)) {
-            logLine("remappage actif pour ddv.exe au premier plan");
+            logLine(tr("Remapping enabled while ddv.exe is in focus", "Remappage actif pour ddv.exe au premier plan"));
             for (;;) {
                 DWORD result = MsgWaitForMultipleObjectsEx(1, &process.hProcess, 20, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
                 if (result == WAIT_OBJECT_0 || result == WAIT_FAILED) break;
@@ -45,10 +49,11 @@ int runGame(int argc, wchar_t **argv)
                 remapper.refreshFocus();
             }
         } else {
-            logLine("impossible d’activer le remappage clavier/souris");
+            logLine(tr("Could not enable keyboard or mouse remapping", "Impossible d’activer le remappage clavier/souris"));
         }
     } else {
-        logLine(game ? "aucune touche configurée" : "exécutable différent de ddv.exe, remappage désactivé");
+        logLine(game ? tr("No mappings configured", "Aucune touche configurée")
+                     : tr("Executable is not ddv.exe, remapping disabled", "Exécutable différent de ddv.exe, remappage désactivé"));
     }
     WaitForSingleObject(process.hProcess, INFINITE);
     DWORD result = 1;

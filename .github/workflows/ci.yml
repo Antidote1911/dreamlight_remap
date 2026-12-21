@@ -42,6 +42,7 @@ jobs:
         run: |
           cmake --install build --prefix dist
           cp -r LICENSE LICENSES README.md README.fr.md dist/
+          cp --parents docs/images/*/mappings*.webp dist/
           tar -czf dreamlight-remap-linux-x64.tar.gz -C dist .
       - uses: actions/upload-artifact@v7
         with:

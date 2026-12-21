@@ -187,18 +187,19 @@ public:
 
 std::unique_ptr<WindowFocus> WindowFocus::create()
 {
+    const Translator tr;
     if (std::getenv("WAYLAND_DISPLAY")) {
         auto focus = std::make_unique<WaylandFocus>();
         if (focus->open()) {
-            logLine("suivi de la fenêtre du jeu sous Wayland");
+            logLine(tr("Tracking the game window on Wayland", "Suivi de la fenêtre du jeu sous Wayland"));
             return focus;
         }
     }
     auto focus = std::make_unique<XFocus>();
     if (focus->available()) {
-        logLine("suivi du focus clavier sous X11 / XWayland");
+        logLine(tr("Tracking keyboard focus on X11 / XWayland", "Suivi du focus clavier sous X11 / XWayland"));
         return focus;
     }
-    logLine("focus inconnu, remappage désactivé");
+    logLine(tr("Unknown focus, remapping disabled", "Focus inconnu, remappage désactivé"));
     return nullptr;
 }
